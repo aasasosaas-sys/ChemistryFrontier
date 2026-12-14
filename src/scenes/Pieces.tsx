@@ -85,7 +85,7 @@ function PlayerPiece({ map, game, index }: { map: GameMap; game: GameState; inde
 
   return (
     <group ref={ref} position={restPos}>
-      <ModelSlot id="VEHICLE_001" playerColor={p.color} fallback={<Probe color={p.color} moving={moving} active={isCurrent} />} />
+      <ModelSlot id="VEHICLE_001" playerColor={p.color} clip={moving ? 'Move' : 'Idle'} fallback={<Probe color={p.color} moving={moving} active={isCurrent} />} />
       {isCurrent && (
         <Label3D position={[0, 1.35, 0]} distanceFactor={18}>
           <div className="piece-tag" style={{ borderColor: p.color }}>

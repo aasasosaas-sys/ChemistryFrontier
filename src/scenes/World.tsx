@@ -5,7 +5,17 @@ import { memo, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import type { Area, GameMap, GameState, Tile } from '@/types/game';
 import { M, mat, PALETTE, TILE_COLORS, TILE_COLORS_CB, TILE_LABEL } from '@/assets/materials/palette';
-import { ModelSlot } from '@/assets/loaders/ModelSlot';
+import { getModelEntry, ModelSlot } from '@/assets/loaders/ModelSlot';
+import type { TileType } from '@/types/game';
+
+/** マスの種類 → 台座モデル。元素・施設・カード以外は元素マスの形を流用 */
+function padModel(t: TileType): string {
+  return t === 'facility' ? 'TILE_002' : t === 'card' ? 'TILE_003' : 'TILE_001';
+}
+/** 台座モデルのエンブレムをそのまま使う種類 */
+function ownEmblem(t: TileType): boolean {
+  return t === 'element' || t === 'card';
+}
 import { FACILITY_MAP } from '@/data/facilities';
 import { BUILDING_BY_FACILITY, ConstructionSite } from '@/models/placeholders/Buildings';
 import { Islet } from '@/models/placeholders/Island';
@@ -91,13 +101,20 @@ const TilePad = memo(function TilePad({
         }}
         onPointerOut={() => onHover?.(null)}
       >
-        {/* 六角形の台座 */}
-        <mesh position={[0, PAD_HEIGHT / 2, 0]} material={M.stone()} castShadow receiveShadow>
-          <cylinderGeometry args={[1.05, 1.12, PAD_HEIGHT, 6]} />
-        </mesh>
-        {/* マスの種類の色: 縁取りの帯 */}
-        <mesh position={[0, PAD_HEIGHT + 0.005, 0]} rotation={[-Math.PI / 2, 0, 0]} material={mat(color, { rough: 0.6 })} receiveShadow>
-          <ringGeometry args={[0.78, 0.98, 6]} />
+        {/* 六角形の台座 (Codex の TILE_00x。Accent をマスの種類の色に置き換え、専用でない種類はエンブレムを隠す) */}
+        <ModelSlot
+          id={padModel(tile.type)}
+          accentColor={color}
+          hide={tile.type === 'facility' ? ['Emblem', 'Pavilion', 'RoofVent'] : ownEmblem(tile.type) ? undefined : ['Emblem']}
+          fallback={
+            <mesh position={[0, PAD_HEIGHT / 2, 0]} material={M.stone()} castShadow receiveShadow>
+              <cylinderGeometry args={[1.05, 1.12, PAD_HEIGHT, 6]} />
+            </mesh>
+          }
+        />
+        {/* マスの種類の色: 縁取りの帯 (遊ぶうえで最も大事な情報なので、台座モデルの上にも必ず描く) */}
+        <mesh position={[0, PAD_HEIGHT + 0.006, 0]} rotation={[-Math.PI / 2, 0, 0]} material={mat(color, { rough: 0.6 })} receiveShadow>
+          <ringGeometry args={[0.8, 0.98, 6]} />
         </mesh>
         {hovered && (
           <mesh position={[0, PAD_HEIGHT + 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]}>
@@ -115,7 +132,7 @@ const TilePad = memo(function TilePad({
               <ModelSlot id={fac.modelId} level={level} playerColor={ownerColor} fallback={<Building level={level} ownerColor={ownerColor} />} />
             </group>
           )
-        ) : (
+        ) : ownEmblem(tile.type) && getModelEntry(padModel(tile.type))?.status === 'ready' ? null : (
           <TileEmblem type={tile.type} color={color} />
         )}
       </group>
