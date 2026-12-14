@@ -133,3 +133,16 @@ Codex は着手時と完了時にこのファイルの「状況」を更新し�
 - **状況**: OPEN
 
   - 2026-12-14 REQ-C009 部分完了。assets-source/marketing/ に original.png と75秒の TRAILER_PLAN.md、public/assets/images/ に文字なし key-visual.png（1664×936）と logo-orbit.svg。PNG寸法・SVG構文確認済み。ChatGPT TTS 未提供、Windows Haruka も SAPI 0x80045040・WinRT 内部エラーで収録不可。OGG 2本未作成。Claude 録画待ち、動画編集とゲーム内表示確認は未実施。
+
+## REQ-C010 予告編の編集 (Blender VSE)
+
+- **目的**: REQ-C009 の TRAILER_PLAN.md に沿って、録画素材から予告編 (60〜80秒, 1920×1080, 30fps, H.264 MP4) を作る。
+- **素材**: `assets-source/marketing/footage/<shot>/f_00001.jpg…` (30fps の連番、実際のゲーム画面)。一覧と字幕案は `footage/shots.json`。ショットは計画と名前が少し違う: 02_start, 03_route, 04_05_pt, 06_08_synth, 09_miracle (出目ぴったりで目的地 → 祝福演出), 10_settlement (決算と巻き返し), 11_finale (最終決戦の演出), 12_roll (最後の一投), 13_result, 14_title。01_last は 12_roll の冒頭を再使用。08_base は無い (比較は省略し、字幕で「白金触媒で報酬2倍」と伝える)。
+- **音**: `public/assets/audio/bgm/*.ogg` (board → settlement → result)、効果音は `public/assets/audio/sfx/` から必要なら。
+- **字幕**: 日本語。Blender のテキストストリップに Windows の日本語フォント (例: C:/Windows/Fonts/YuGothB.ttc か meiryob.ttc) を指定。下部中央、白文字に暗い縁取り/影、読みやすい大きさ。
+- **編集**: カットは素早く (各 3〜7秒)、切替は短いクロスフェード。冒頭は 12_roll の出目直前で引きを作る。終わりは 14_title で余韻。
+- **出力**: `assets-source/marketing/trailer.mp4` と、編集を再現する `assets-source/marketing/edit_trailer.py` (Blender をバックグラウンドで実行して書き出すスクリプト)。
+- **確認**: 書き出した動画から数フレームを PNG で抜き出して目視 (字幕の文字化け・はみ出しがないこと)。
+- **変更可能な範囲**: `assets-source/marketing/` のみ。コミットしない。
+- **状況**: OPEN
+  - 2026-12-15 IN_PROGRESS（Codex）録画素材の確認と編集を開始。
