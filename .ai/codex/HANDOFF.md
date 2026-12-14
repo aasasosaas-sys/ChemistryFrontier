@@ -32,3 +32,11 @@ GLB の起点は `public/assets/models/`。同じ ID の再生成用ソース `a
 - GLB は `public/assets/models/` 配下。各 ID の `assets-source/blender/<ID>.py` を Blender 5.3 で実行すると、GLB と `assets-source/previews/<ID>.png` (640×640) を再生成できる。施設は既存の BUILDING_001 の部品・パレット・撮影設定を再利用。台座は TILE_001 の形状を共用。
 - `node_modules/gltf-validator` で全点エラー0件・警告0件。Three.js の GLTFLoader で Y=0 接地、水平中央原点、正面の入口 (+Z)、施設の LV1〜LV5 と PlayerColor、台座の直径 2.2 m と上面 Y=0.3、独立した Emblem と Accent、Draco 圧縮なしを確認。台座の表の高さは浮き彫り込み。6点の PNG を目視確認した。
 - ゲーム内の向き・接地・サイズ、累積表示、色置換、台座の差し替えとマス上の駒・施設との重なりは Claude の統合確認待ち。開発サーバー起動・コミットなし。
+
+## REQ-C008（2026-12-14）
+
+各 ID の assets-source/blender/<ID>.py を Blender で単独実行可能。DECOR_001.py が BUILDING_001.py の部品と撮影処理を共用。GLB は public/assets/models/props/（CHEM_001 は chemistry/）、PNG は assets-source/previews/。全13件 ready、検証エラー・警告なし。ゲーム内表示・配置は未確認。Claude 確認・コミット待ち。
+
+- DECOR_008 は Tree_A / Tree_B が X = −0.38 / +0.38 m。単独配置時は選んだ子の位置を原点に戻す。
+- DECOR_011 の Blades と CHEM_001 の KElectrons / LElectrons は各 GLB の Idle をループ再生（16秒で羽根・K殻は2周、L殻は1周）。REQ-C008 を優先して Spin は使用せず。
+- CHEM_001 は中心原点。盤面上の高さ約3 m に配置する想定。炭素12の模式図（陽子6、中性子6、電子2+4）。核の大きさ・電子の軌跡が実物を表さない旨を説明パネルで明示すること。

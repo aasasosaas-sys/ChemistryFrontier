@@ -108,3 +108,28 @@ Codex は着手時と完了時にこのファイルの「状況」を更新し�
 - **完成条件**: REQ-C001 と同じ (Validator エラーなし、三角形数上限内、プレビュー PNG)。
 - **優先度**: P1
 - **状況**: DONE
+
+## REQ-C008 小物セット (盤面の装飾) と原子核モニュメント
+
+- **目的**: 盤面の密度と「研究の世界」らしさを上げる。ユーザーの希望で GPT-6.3-Astra が担当し、小物にこだわる。
+- **対象ファイル (新規)**: `assets-source/blender/DECOR_0xx.py`、`public/assets/models/props/DECOR_0xx.glb`、`assets-source/previews/DECOR_0xx.png`、`CHEM_001` 一式 (REQ-C003 の原子構造モデル。マップ中央のモニュメントとして使う)
+- **小物 (各 ≤1,500 三角形、マテリアル ≤3、原点 = 接地点、+Z 正面、実寸 m)**:
+  DECOR_001 ビーカーとフラスコの実験台 (0.6 m) / DECOR_002 試験管立て / DECOR_003 顕微鏡 / DECOR_004 ガスボンベ2本 (色は塗装の慣習を参考にしてよいが文字は入れない) / DECOR_005 周期表の看板 (元素記号は H〜Ne 程度の簡略、文字はテクスチャでなく形で表現するか無地でよい) / DECOR_006 道しるべ (矢印板2枚) / DECOR_007 街灯 (球形の灯り、Emissive) / DECOR_008 木 (丸みのあるローポリ, 2バリエーションを1ファイル内の別ノード Tree_A/Tree_B) / DECOR_009 結晶の群れ (半透明) / DECOR_010 木箱と試料コンテナ / DECOR_011 小型風車 (羽根は別ノード Blades、Idle で回転) / DECOR_012 ソーラーパネル
+- **CHEM_001**: ASSET_SPEC の原子構造モデル。マップ中央に高さ約3 m で浮かぶモニュメントとして見栄えよく (陽子・中性子の球、電子殻の輪、電子)。**模式図であることが前提** (CHEMISTRY.md §5)。Idle で電子が回る。
+- **スタイル**: REQ-C001/C007 と同じパレット・面取り・質感で統一。ジオラマ風、丸み、柔らかい影。過剰なネオンは避ける。
+- **変更可能な範囲**: 新規ファイルと models.json (エントリの追加と status)。
+- **完成条件**: gltf-validator エラー0、三角形数の上限内、プレビュー PNG、models.json に登録。
+- **状況**: DONE (2026-12-14、13点 ready、GLB 検証済み。ゲーム内配置・表示は未確認)
+
+## REQ-C009 キービジュアル・トレーラー素材・ボイス
+
+- **目的**: タイトル画面とトレーラーの品質を上げる。ボイスは ChatGPT の音声で。
+- **対象 (新規)**: `assets-source/marketing/` (画像・台本・絵コンテ)、`public/assets/images/` (ゲーム内で使う画像)、`public/assets/audio/voice/`
+- **内容**:
+  1. 画像生成ツールが使えるなら: タイトル用キービジュアル (16:9、文字なし、ジオラマ風の浮遊島と原子モチーフ、ゲームの 3D の雰囲気に合わせる → `docs/screenshots/closeup.png` を参照)。ロゴ用の背景装飾。
+  2. 音声生成が使えるなら: `assets-source/audio/VOICE_SCRIPT.md` の台本を収録し `public/assets/audio/voice/*.ogg` へ (Blender 経由で OGG 変換)。使えなければ、使えない理由を明記。
+  3. トレーラー (60〜90秒) の構成台本と絵コンテ: `assets-source/marketing/TRAILER_PLAN.md`。必要なゲーム画面のショット一覧 (カメラ位置・状況) を書く。Claude がそのショットをゲームから録画して `assets-source/marketing/footage/` に置くので、そろったら Blender の VSE で編集して `assets-source/marketing/trailer.mp4` に書き出す (BGM は public/assets/audio/bgm を使用)。
+- **変更可能な範囲**: 上記の新規フォルダのみ。
+- **状況**: OPEN
+
+  - 2026-12-14 REQ-C009 部分完了。assets-source/marketing/ に original.png と75秒の TRAILER_PLAN.md、public/assets/images/ に文字なし key-visual.png（1664×936）と logo-orbit.svg。PNG寸法・SVG構文確認済み。ChatGPT TTS 未提供、Windows Haruka も SAPI 0x80045040・WinRT 内部エラーで収録不可。OGG 2本未作成。Claude 録画待ち、動画編集とゲーム内表示確認は未実施。
