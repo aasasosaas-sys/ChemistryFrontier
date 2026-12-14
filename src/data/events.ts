@@ -33,7 +33,7 @@ export const EVENTS: GameEventData[] = [
     resolution: { kind: 'quiz', correct: { funds: -200 }, wrong: { funds: -1200 } }, weight: 7, tone: 'bad',
   },
   {
-    id: 'ev-flare', name: '太陽フレア', text: '強い放射線が研究島を襲う。ヘリウムの不活性シールドがあれば防げる。',
+    id: 'ev-flare', name: '太陽フレア', text: '強い放射線が研究島を襲う。ヘリウムを使うゲーム内のシールド装置で防げる (ゲーム上の演出。He が反応しにくいことと、放射線を防ぐことは別の話)。',
     resolution: { kind: 'hazard', loseFunds: 1000, preventedBy: 'He', preventText: 'ヘリウム (He) を1つ消費して防いだ。' }, weight: 5, tone: 'bad',
   },
   {

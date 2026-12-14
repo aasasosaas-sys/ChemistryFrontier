@@ -128,6 +128,17 @@ export function SynthModal({ game }: { game: GameState }) {
 
   // build
   const formula = buildFormula(palette, counts);
+  /** 価数のヒント。この化合物に含まれるイオンならその価数、そうでなければ代表的なイオンをすべて */
+  const ionHint = (sym: string): string => {
+    const inCompound = c.ions?.find((i) => i.symbol === sym);
+    if (inCompound) return superscriptIon(sym + (Math.abs(inCompound.charge) === 1 ? '' : Math.abs(inCompound.charge)) + (inCompound.charge > 0 ? '+' : '-'));
+    const ions = ELEMENT_MAP[sym].ions;
+    return ions.length ? ions.map(superscriptIon).join(' / ') : 'イオンになりにくい';
+  };
+  // 選んだ個数での電荷の合計 (イオン結晶のときだけ)
+  const liveCharge = c.ions
+    ? c.ions.reduce((a, i) => a + i.charge * (counts[i.symbol] ?? 0), 0)
+    : null;
   const used = Object.keys(counts).filter((k) => counts[k] > 0);
   const tryIt = () => {
     const { state, result } = E.synthesize(game, c.id, counts);
@@ -137,7 +148,8 @@ export function SynthModal({ game }: { game: GameState }) {
       return;
     }
     let msg = result.message;
-    if (result.reason === 'wrong-ratio' && c.ions) msg += ' ヒント: 正と負の電荷の合計が 0 になる比を考えよう。';
+    if (result.reason === 'wrong-ratio' && c.ions) msg += ' ヒント: 正と負の電荷の合計が 0 になる比を考えよう (「イオンの価数を見る」で確認できる)。';
+    if (result.reason === 'wrong-ratio' && !c.ions) msg += ' ヒント: 分子の形 (価標の数) を思い出そう。H は1本、O は2本、N は3本、C は4本。';
     if (result.reason === 'wrong-elements') msg += ' ヒント: 物質名に含まれる元素名に注目しよう (例: 「酸化〜」なら酸素、「塩化〜」なら塩素)。';
     setStage({ ...stage, message: msg, tries: stage.tries + 1 });
   };
@@ -176,11 +188,17 @@ export function SynthModal({ game }: { game: GameState }) {
                     +
                   </button>
                 </div>
-                {showCharge && el.ions[0] && <div className="small">{superscriptIon(el.ions[0])}</div>}
+                {showCharge && <div className="small">{ionHint(s)}</div>}
               </div>
             );
           })}
         </div>
+        {showCharge && liveCharge !== null && used.length > 0 && (
+          <div className={`builder__charge${liveCharge === 0 ? ' is-ok' : ''}`}>
+            電荷の合計: {c.ions!.map((i) => `${counts[i.symbol] ?? 0}×(${i.charge > 0 ? '+' : '−'}${Math.abs(i.charge)})`).join(' + ')} = {liveCharge > 0 ? '+' : ''}
+            {liveCharge}
+          </div>
+        )}
         {stage.message && <div className="builder__msg">{stage.message}</div>}
       </div>
       <div className="modal__foot">

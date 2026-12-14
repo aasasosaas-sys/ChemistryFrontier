@@ -66,6 +66,8 @@ export interface Gate {
   b: string;
   condition: Condition;
   label: string;
+  /** 条件が必要なのはこのマスに「入る」ときだけ (出るときは不要)。省略時は双方向 */
+  into?: string;
 }
 
 export interface GameMap {

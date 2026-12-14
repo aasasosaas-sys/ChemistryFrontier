@@ -53,6 +53,8 @@ export function canTraverse(map: GameMap, state: Pick<GameState, 'unlockedAreas'
   if (!state.unlockedAreas.includes(target.area)) return false;
   for (const g of map.gates) {
     if ((g.a === from && g.b === to) || (g.b === from && g.a === to)) {
+      // 入口方向にだけ条件を課す (橋の上で条件を失っても閉じ込められないように)
+      if (g.into && g.into !== to) continue;
       if (!player || !checkCondition(g.condition, player)) return false;
     }
   }

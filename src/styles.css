@@ -394,3 +394,6 @@ button:disabled { cursor: not-allowed; }
   .mastery__row small { display: none; }
   .btn--lg { min-width: 220px; }
 }
+
+.builder__charge { margin-top: 8px; padding: 6px 10px; border-radius: 8px; background: #f4ece0; font-size: 0.9em; font-variant-numeric: tabular-nums; }
+.builder__charge.is-ok { background: #e2f1e6; color: #2f6b45; }

@@ -39,7 +39,7 @@ export const SCIENTISTS: ScientistData[] = [
   {
     id: 'avogadro', nameJa: 'アボガドロ', nameEn: 'Amedeo Avogadro', lifespan: '1776–1856', nationality: 'イタリア', field: '分子説',
     facts: ['1811年に分子説 (アボガドロの法則) を提唱した。', 'アボガドロ定数は彼の名にちなむが、値を測定したのは彼ではない。'],
-    gameLine: '同じ体積の気体には、同じ数の分子がある。数えることが理解の第一歩だ。',
+    gameLine: '同温・同圧で同じ体積の気体には、同じ数の分子がある。数えることが理解の第一歩だ。',
     support: { kind: 'card', cardId: 'law-avogadro' }, supportText: '「アボガドロの法則」カードを得る', verification: 'claude-checked',
   },
   {

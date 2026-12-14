@@ -39,7 +39,7 @@
     "choices": ["約2分の1", "約18分の1", "約1840分の1", "約18万分の1"],
     "answer": 2,
     "wrongReasons": ["電子は陽子よりはるかに軽い。", "桁が2つ足りない。", "", "大きすぎる。陽子と中性子の質量はほぼ等しく、電子はその約1/1840。"],
-    "explanation": "電子の質量は陽子の約1/1840。そのため原子の質量はほぼ原子核 (陽子+中性子) で決まり、質量数で表せる。",
+    "explanation": "電子の質量は陽子の約1/1840。そのため原子の質量はほぼ原子核 (陽子+中性子) で決まる。質量数は陽子の数と中性子の数の和で、原子1個の質量を原子質量単位 (u) で表すと、その数値は質量数に近い。",
     "timeSec": 20, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
   },
   {
@@ -162,7 +162,7 @@
     "choices": ["ダイヤモンド", "ドライアイス", "塩化ナトリウム", "鉄"],
     "answer": 0,
     "wrongReasons": ["", "CO₂ 分子が分子間力で集まった分子結晶。", "イオン結晶。", "金属結晶。"],
-    "explanation": "ダイヤモンドは C 原子が共有結合で立体網目状に結びついた共有結合の結晶。非常に硬く融点が高い。ほかに黒鉛、Si、SiO₂ など。",
+    "explanation": "ダイヤモンドは C 原子が共有結合で立体網目状に強く結びついた共有結合の結晶で、非常に硬い。共有結合の結晶はほかに黒鉛、Si、SiO₂ など。",
     "timeSec": 20, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
   },
   {
@@ -248,7 +248,7 @@
     "prompt": "標準状態 (0 °C, 1.013 × 10⁵ Pa) で、気体 1 mol の体積は何 L か。",
     "answer": 22.4, "tolerance": 0.05, "unitLabel": "L",
     "wrongReason": "標準状態の気体のモル体積は、気体の種類によらず約 22.4 L/mol。",
-    "explanation": "標準状態では気体の種類によらず 1 mol あたり約 22.4 L (モル体積)。",
+    "explanation": "0 °C, 1.013 × 10⁵ Pa では、気体を理想気体とみなすと、種類によらず 1 mol あたり約 22.4 L (モル体積)。",
     "timeSec": 20, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
   },
   {
@@ -305,10 +305,10 @@
   },
   {
     "id": "CB-PT-008", "subject": "chem-basic", "unit": "periodic-table", "difficulty": 3, "type": "truefalse",
-    "prompt": "同じ族の元素では、原子番号が大きいほど第一イオン化エネルギーは大きい。",
+    "prompt": "アルカリ金属 (Li, Na, K) では、原子番号が大きいほど第一イオン化エネルギーは大きい。",
     "answer": false,
     "wrongReason": "同族では下にいくほど最外殻が原子核から遠くなり、電子を取り去りやすくなる。つまりイオン化エネルギーは小さくなる。",
-    "explanation": "誤り。同族元素では原子番号が大きいほど第一イオン化エネルギーは小さい (陽イオンになりやすい)。",
+    "explanation": "誤り。同族元素では、原子番号が大きいほど最外殻電子が原子核から遠くなるため、第一イオン化エネルギーは一般に小さくなる (陽イオンになりやすい)。Li > Na > K。",
     "timeSec": 25, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
   },
   {

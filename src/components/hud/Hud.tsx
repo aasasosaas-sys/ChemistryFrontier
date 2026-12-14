@@ -105,9 +105,10 @@ function ElementTray({ game, canUse }: { game: GameState; canUse: boolean }) {
                   <b>{el.abilityName}</b>: {el.abilityText}
                 </div>
                 <div className="muted small">使うと1つ消費します。化合物の合成にも使います。</div>
+                {canUse && E.elementBlockReason(game, sym) && <div className="small muted">使えない: {E.elementBlockReason(game, sym)}</div>}
                 <button
                   className="btn btn--primary btn--sm"
-                  disabled={!canUse}
+                  disabled={!canUse || E.elementBlockReason(game, sym) !== null}
                   onClick={() => {
                     apply((g) => E.useElement(g, sym));
                     setOpen(null);

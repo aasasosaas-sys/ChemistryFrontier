@@ -217,9 +217,25 @@ export function canAct(s: GameState): boolean {
   return s.phase === 'action' && s.pending.length === 0;
 }
 
+/** 元素の能力を今使えるか。使えないなら理由 (UI のボタン無効化と説明に使う) */
+export function elementBlockReason(s: GameState, symbol: string): string | null {
+  if (!canAct(s)) return '自分の行動フェーズでのみ使える';
+  const p = s.players[s.current];
+  if ((p.elements[symbol] ?? 0) <= 0) return '持っていない';
+  const el = ELEMENT_MAP[symbol];
+  if (!el) return '不明な元素';
+  if (el.ability.kind === 'sabotage') {
+    const target = leadingOpponent(s, p.id);
+    if (!target) return '対象となる相手がいない';
+    // 相手の最後の1個は奪わない (研究計画が完全に止まらないように)
+    if (!Object.values(target.elements).some((n) => n >= 2)) return `${target.name} は2個以上持っている元素がない`;
+  }
+  return null;
+}
+
 /** 元素の能力を使う (1つ消費) */
 export function useElement(s: GameState, symbol: string): GameState {
-  if (!canAct(s)) return s;
+  if (elementBlockReason(s, symbol)) return s;
   const d = clone(s);
   const map = getMap(d.mapId);
   const p = cur(d);
@@ -270,7 +286,7 @@ export function useElement(s: GameState, symbol: string): GameState {
         lines.push(`${target.name} は${blocked}`);
         break;
       }
-      const owned = Object.keys(target.elements).filter((k) => target.elements[k] > 0);
+      const owned = Object.keys(target.elements).filter((k) => target.elements[k] >= 2);
       if (owned.length === 0) {
         lines.push(`${target.name} は元素を持っていなかった`);
         break;
@@ -633,7 +649,7 @@ export function skipPending(s: GameState): GameState {
 
 export interface SynthResult {
   ok: boolean;
-  reason: 'ok' | 'wrong-elements' | 'wrong-ratio' | 'not-enough';
+  reason: 'ok' | 'wrong-elements' | 'wrong-ratio' | 'not-simplest' | 'not-enough';
   message: string;
 }
 
@@ -650,6 +666,16 @@ export function synthesize(s: GameState, compoundId: string, counts: Record<stri
   }
   const sameRatio = [...keys].every((k) => (want[k] ?? 0) === (counts[k] ?? 0));
   if (!sameRatio) {
+    // 比は合っているが整数倍になっている (例: Mg2O2)
+    const first = Object.keys(want)[0];
+    const k = (counts[first] ?? 0) / want[first];
+    const multiple = Number.isInteger(k) && k >= 2 && [...keys].every((e) => (counts[e] ?? 0) === want[e] * k);
+    if (multiple && compound.bonding === 'ionic') {
+      return { state: s, result: { ok: false, reason: 'not-simplest', message: '電荷は釣り合っている。ただしイオン結晶の組成式は、最も簡単な整数比で書く。' } };
+    }
+    if (multiple) {
+      return { state: s, result: { ok: false, reason: 'wrong-ratio', message: '比は同じだが、分子式は「分子1個に含まれる原子の数」を表す。原子の数が違うと別の物質になる。' } };
+    }
     return { state: s, result: { ok: false, reason: 'wrong-ratio', message: `元素は正しいが、原子数の比が違う。` } };
   }
   const p0 = s.players[s.current];

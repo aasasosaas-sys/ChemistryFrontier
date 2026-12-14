@@ -111,8 +111,8 @@ const edges: [string, string][] = [
 ];
 
 const gates: Gate[] = [
-  { a: 'L2', b: 'B1', condition: { kind: 'holdElement', symbol: 'C' }, label: '炭素(C)が必要' },
-  { a: 'B3', b: 'L6', condition: { kind: 'holdElement', symbol: 'C' }, label: '炭素(C)が必要' },
+  { a: 'L2', b: 'B1', condition: { kind: 'holdElement', symbol: 'C' }, label: '炭素(C)が必要', into: 'B1' },
+  { a: 'B3', b: 'L6', condition: { kind: 'holdElement', symbol: 'C' }, label: '炭素(C)が必要', into: 'B3' },
 ];
 
 function build(): GameMap {
