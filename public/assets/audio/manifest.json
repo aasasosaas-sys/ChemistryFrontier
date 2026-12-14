@@ -1,0 +1,122 @@
+{
+  "sfx": {
+    "dice_roll": {
+      "file": "sfx/dice_roll.ogg",
+      "volume": 0.62
+    },
+    "dice_land": {
+      "file": "sfx/dice_land.ogg",
+      "volume": 0.72
+    },
+    "step": {
+      "file": "sfx/step.ogg",
+      "volume": 0.42
+    },
+    "select": {
+      "file": "sfx/select.ogg",
+      "volume": 0.38
+    },
+    "confirm": {
+      "file": "sfx/confirm.ogg",
+      "volume": 0.54
+    },
+    "cancel": {
+      "file": "sfx/cancel.ogg",
+      "volume": 0.5
+    },
+    "coin": {
+      "file": "sfx/coin.ogg",
+      "volume": 0.58
+    },
+    "research": {
+      "file": "sfx/research.ogg",
+      "volume": 0.62
+    },
+    "element_get": {
+      "file": "sfx/element_get.ogg",
+      "volume": 0.56
+    },
+    "element_new": {
+      "file": "sfx/element_new.ogg",
+      "volume": 0.67
+    },
+    "card_get": {
+      "file": "sfx/card_get.ogg",
+      "volume": 0.52
+    },
+    "card_use": {
+      "file": "sfx/card_use.ogg",
+      "volume": 0.56
+    },
+    "quiz_correct": {
+      "file": "sfx/quiz_correct.ogg",
+      "volume": 0.66
+    },
+    "quiz_wrong": {
+      "file": "sfx/quiz_wrong.ogg",
+      "volume": 0.56
+    },
+    "synth_success": {
+      "file": "sfx/synth_success.ogg",
+      "volume": 0.66
+    },
+    "build": {
+      "file": "sfx/build.ogg",
+      "volume": 0.67
+    },
+    "upgrade": {
+      "file": "sfx/upgrade.ogg",
+      "volume": 0.63
+    },
+    "unlock": {
+      "file": "sfx/unlock.ogg",
+      "volume": 0.68
+    },
+    "destination": {
+      "file": "sfx/destination.ogg",
+      "volume": 0.71
+    },
+    "sabotage": {
+      "file": "sfx/sabotage.ogg",
+      "volume": 0.57
+    },
+    "shield": {
+      "file": "sfx/shield.ogg",
+      "volume": 0.61
+    },
+    "settlement": {
+      "file": "sfx/settlement.ogg",
+      "volume": 0.63
+    },
+    "victory": {
+      "file": "sfx/victory.ogg",
+      "volume": 0.72
+    }
+  },
+  "bgm": {
+    "title": {
+      "file": "bgm/title.ogg",
+      "volume": 0.82,
+      "loopStart": 0,
+      "loopEnd": 87.04
+    },
+    "board": {
+      "file": "bgm/board.ogg",
+      "volume": 0.74,
+      "loopStart": 0,
+      "loopEnd": 92.16
+    },
+    "settlement": {
+      "file": "bgm/settlement.ogg",
+      "volume": 0.84,
+      "loopStart": 0,
+      "loopEnd": 64.0
+    },
+    "result": {
+      "file": "bgm/result.ogg",
+      "volume": 0.82,
+      "loopStart": 0,
+      "loopEnd": 74.24
+    }
+  }
+}
