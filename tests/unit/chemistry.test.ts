@@ -76,3 +76,17 @@ describe('化合物データ', () => {
     for (const c of COMPOUNDS) for (const k of Object.keys(c.composition)) expect(syms.has(k), `${c.id}:${k}`).toBe(true);
   });
 });
+
+import { prettyChem, superscriptIon } from '@/chemistry/formula';
+describe('イオン表記', () => {
+  it('上付き', () => {
+    expect(superscriptIon('Al3+')).toBe('Al³⁺');
+    expect(superscriptIon('O2-')).toBe('O²⁻');
+    expect(superscriptIon('Na+')).toBe('Na⁺');
+  });
+  it('文中のイオン表記', () => {
+    expect(prettyChem('Al3+ と O2- が 2:3')).toBe('Al³⁺ と O²⁻ が 2:3');
+    expect(prettyChem('H-O-H の角')).toBe('H-O-H の角');
+    expect(prettyChem('Cl- 2個')).toBe('Cl⁻ 2個');
+  });
+});

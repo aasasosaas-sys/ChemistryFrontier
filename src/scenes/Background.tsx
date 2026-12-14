@@ -93,13 +93,30 @@ function DistantWater({ position, scale }: { position: [number, number, number];
   );
 }
 
+let dot: THREE.Texture | null = null;
+/** 丸い粒子用のテクスチャ (外部画像を使わず生成) */
+function dotTexture(): THREE.Texture {
+  if (dot) return dot;
+  const c = document.createElement('canvas');
+  c.width = c.height = 32;
+  const g = c.getContext('2d')!;
+  const grd = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+  grd.addColorStop(0, 'rgba(255,255,255,1)');
+  grd.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 32, 32);
+  dot = new THREE.CanvasTexture(c);
+  return dot;
+}
+
 function Motes({ count }: { count: number }) {
   const ref = useRef<THREE.Points>(null);
   const geo = useMemo(() => {
     const g = new THREE.BufferGeometry();
     const arr = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      const r = 15 + Math.random() * 45;
+      // カメラの近くに来ると大きな四角に見えるので、盤面から離れた外周だけに置く
+      const r = 38 + Math.random() * 50;
       const a = Math.random() * Math.PI * 2;
       arr[i * 3] = Math.cos(a) * r;
       arr[i * 3 + 1] = -6 + Math.random() * 22;
@@ -113,7 +130,7 @@ function Motes({ count }: { count: number }) {
   });
   return (
     <points ref={ref} geometry={geo}>
-      <pointsMaterial color="#ffffff" size={0.14} transparent opacity={0.7} sizeAttenuation depthWrite={false} />
+      <pointsMaterial color="#ffffff" size={0.35} map={dotTexture()} alphaTest={0.05} transparent opacity={0.75} sizeAttenuation depthWrite={false} />
     </points>
   );
 }

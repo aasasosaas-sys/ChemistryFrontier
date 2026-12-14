@@ -1,4 +1,4 @@
-// 開発用: 1ターン分を操作してスクリーンショットを撮る (node tests/e2e/_flow.mjs <url> <outdir>)
+// 開発用: 1ターン分を操作してスクリーンショットを撮る (node tools/dev/flow.mjs <url> <outdir>)
 import { chromium } from '@playwright/test';
 const [,, url, out] = process.argv;
 const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });

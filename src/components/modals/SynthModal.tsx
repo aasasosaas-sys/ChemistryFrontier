@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import type { GameState } from '@/types/game';
 import { COMPOUNDS, COMPOUND_MAP } from '@/chemistry/compounds';
 import { ELEMENT_MAP } from '@/chemistry/elements';
-import { buildFormula, chargeSum, countSide, formatEquation, subscript, superscriptIon } from '@/chemistry/formula';
+import { buildFormula, chargeSum, countSide, formatEquation, prettyChem, subscript, superscriptIon } from '@/chemistry/formula';
 import * as E from '@/game/engine';
 import { useGame } from '@/stores/gameStore';
 
@@ -116,7 +116,7 @@ export function SynthModal({ game }: { game: GameState }) {
             {c.equationNote && <p className="small muted">{c.equationNote}</p>}
           </div>
         </div>
-        <p className="muted">{c.description}</p>
+        <p className="muted">{prettyChem(c.description)}</p>
         <div className="modal__foot">
           <button className="btn btn--primary" onClick={() => apply(() => stage.next)} data-testid="synth-done" autoFocus>
             次へ

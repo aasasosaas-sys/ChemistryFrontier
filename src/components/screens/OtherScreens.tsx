@@ -4,7 +4,7 @@ import { useSettings, type AnimSpeed, type Quality } from '@/stores/settingsStor
 import { SLOTS, type SaveFile, type SlotId } from '@/systems/save';
 import { ELEMENTS, CATEGORY_JA, SHELL_NAMES } from '@/chemistry/elements';
 import { COMPOUNDS } from '@/chemistry/compounds';
-import { formatEquation, subscript, superscriptIon } from '@/chemistry/formula';
+import { formatEquation, prettyChem, subscript, superscriptIon } from '@/chemistry/formula';
 import { SCIENTISTS } from '@/data/scientists';
 import { CARDS, CATEGORY_LABEL } from '@/data/cards';
 import { QUESTION_MAP, QUESTIONS } from '@/questions/bank';
@@ -169,7 +169,7 @@ export function EncyclopediaScreen() {
                 <dt>常温の状態</dt>
                 <dd>{el.stateAtRT === 'gas' ? '気体' : el.stateAtRT === 'liquid' ? '液体' : '固体'}</dd>
                 <dt>性質</dt>
-                <dd>{el.properties}</dd>
+                <dd>{prettyChem(el.properties)}</dd>
                 <dt>用途</dt>
                 <dd>{el.uses}</dd>
               </dl>
@@ -190,7 +190,7 @@ export function EncyclopediaScreen() {
                 <span className="formula">{subscript(c.formula)}</span> {c.nameJa}
               </div>
               <div className="muted">{c.bonding === 'ionic' ? 'イオン結合' : c.bonding === 'covalent-molecule' ? '共有結合 (分子)' : c.bonding === 'covalent-network' ? '共有結合の結晶' : '金属結合'}</div>
-              <p>{c.description}</p>
+              <p>{prettyChem(c.description)}</p>
               <div className="eq">{subscript(formatEquation(c.formationEquation))}</div>
               {c.equationNote && <p className="muted small">{c.equationNote}</p>}
             </div>

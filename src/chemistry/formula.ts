@@ -84,9 +84,15 @@ export function subscript(formula: string): string {
 /** 'Mg2+' → 'Mg²⁺' (表示用の上付き) */
 export function superscriptIon(ion: string): string {
   const map: Record<string, string> = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻' };
-  const m = /^([A-Z][a-z]?\d*)(\d*[+-])$/.exec(ion);
+  // 単原子イオン ('Al3+' 'O2-' 'Na+') のみ対応。価数の数字は上付きにする
+  const m = /^([A-Z][a-z]?)(\d*[+-])$/.exec(ion);
   if (!m) return ion;
   return m[1] + m[2].split('').map((c) => map[c]).join('');
+}
+
+/** 説明文中の 'Al3+' 'O2-' 'Cl-' のようなイオン表記を上付きにする (表示用) */
+export function prettyChem(text: string): string {
+  return text.replace(/\b([A-Z][a-z]?)(\d?[+-])(?=$|[\s,、。)）とがはの])/g, (_, el: string, ch: string) => superscriptIon(el + ch));
 }
 
 /** 電荷の和 (イオン結晶の組成チェック) */
