@@ -14,7 +14,7 @@
 | T-006 | 3Dマップ・カメラ・仮モデル | Claude | P0 | R3F シーン、島、マス、経路、施設、探査機、サイコロ | src/scenes/**, src/models/** | T-002 | ブラウザで表示 | DONE | 2026-12-14 |
 | T-007 | UI (タイトル〜結果) | Claude | P0 | 全画面とモーダル | src/components/** | T-002 | 一通り遊べる | DONE | 2026-12-14 |
 | T-008 | E2E テスト | Claude | P1 | Playwright (Chrome): 1ターン・カード・セーブ復元・完走と再プレイ (デスクトップ/モバイル) | tests/e2e/** | T-006,T-007 | 成功 | DONE | 2026-12-14 |
-| T-010 | 3Dモデル第1弾 (REQ-C001) | Codex | P1 | BUILDING_001〜003, VEHICLE_001, PROP_001 | public/assets/models/**, assets-source/** | - | ASSET_SPEC の完成条件 | TODO | 2026-12-14 |
+| T-010 | 3Dモデル第1弾 (REQ-C001) | Codex | P1 | BUILDING_001〜003, VEHICLE_001, PROP_001 | public/assets/models/**, assets-source/** | - | ASSET_SPEC の完成条件 | REVIEW | 2026-12-14 |
 | T-011 | 3Dモデル第2弾 マス台座 (REQ-C002) | Codex | P2 | TILE_001〜003 | 同上 | - | 同上 | TODO | 2026-12-14 |
 | T-012 | 化学教材モデル (REQ-C003) | Codex | P2 | CHEM_001〜007 | 同上 | - | 幾何の自己検証つき | TODO | 2026-12-14 |
 | T-013 | 化学・問題データのレビュー (REQ-C004) | Codex | P1 | 全データの正確性確認 | .ai/codex/REVIEW.md | - | 全項目に判定 | TODO | 2026-12-14 |

@@ -28,7 +28,7 @@ Codex は着手時と完了時にこのファイルの「状況」を更新し�
   - プレビュー PNG がある。
 - **優先度**: P1 (高)
 - **確認方法**: `./cf.sh run dev` を起動した状態で `PATH=tools/node:$PATH node tools/dev/screens.mjs` を実行すると、施設を Lv.2〜5 で建てた盤面などのスクリーンショットが `docs/screenshots/` に保存される (game-main.png / closeup.png)。手動ならゲーム開始 → 施設マスで建設 → 再訪で強化。
-- **状況**: OPEN
+- **状況**: DONE
 
 ## REQ-C002 3Dモデル第2弾: マス台座
 
@@ -80,3 +80,19 @@ Codex は着手時と完了時にこのファイルの「状況」を更新し�
 - **優先度**: P2
 - **確認方法**: `./cf.sh test` で実行可能 (時間がかかる場合は `describe.skip` で通常テストから外し、手順を書く)。
 - **状況**: OPEN
+
+## REQ-C006 サウンド: 効果音・BGM (・音声の可否調査)
+
+- **目的**: ゲームに音をつける (T-025)。ユーザーの希望で ChatGPT (Codex) 側で制作する。
+- **対象ファイル (新規)**: `assets-source/audio/*.py` (生成スクリプト)、`public/assets/audio/sfx/*.ogg`、`public/assets/audio/bgm/*.ogg`、`public/assets/audio/manifest.json`、`assets-source/audio/README.md`
+- **必要な仕様**:
+  - 外部素材のダウンロードや有料APIは使わない。Python (numpy は要確認) で波形を合成し、WAV を作ってから **Blender 同梱の ffmpeg** で OGG Vorbis に変換する (`bpy` のシーケンサーに音を置いて `bpy.ops.sound.mixdown(filepath=..., container='OGG', codec='VORBIS')` など。システムに ffmpeg は無い)。
+  - 世界観: 明るい科学ジオラマ。ガラス・金属・結晶の澄んだ音。うるさい電子音や過剰なネオン感は避ける。
+  - 効果音 (各 0.1〜1.5 秒, モノラル可, -1 dBFS 以下, 頭の無音なし): `dice_roll` `dice_land` `step` (移動1マス) `select` (UI) `confirm` `cancel` `coin` (資金獲得) `research` (研究ポイント) `element_get` `element_new` (新元素発見, 少し華やか) `card_get` `card_use` `quiz_correct` `quiz_wrong` `synth_success` (分子が結合する感じ) `build` (施設建設) `upgrade` `unlock` (新エリア解放) `destination` (目的地到着, ファンファーレ短め) `sabotage` `shield` `settlement` (決算開始) `victory`
+  - BGM (ループ可能、つなぎ目で音飛びしないこと、各 60〜120 秒, ステレオ, -14 LUFS 程度の控えめな音量): `title` (期待感・穏やか), `board` (考える時間を邪魔しない軽いループ), `settlement` (決算の高揚感、短め), `result` (結果発表)
+  - `manifest.json`: `{ "sfx": { "<id>": { "file": "sfx/<id>.ogg", "volume": 0-1 } }, "bgm": { "<id>": { "file": "bgm/<id>.ogg", "volume": 0-1, "loopStart": 秒, "loopEnd": 秒 } } }`
+- **音声 (ナレーション・キャラボイス) について**: ユーザーは ChatGPT の新しい音声 (ユーザーいわく「アストラ音声」) での制作を希望している。この CLI 環境から音声生成機能を使えるか (有料APIキーなしで) を調べ、使えるなら `public/assets/audio/voice/` に試作 (タイトルコール「ケミストリー・フロンティア」と「サイコロを振ろう」程度)。使えない場合は、ユーザーが ChatGPT アプリで生成するための **台本 (セリフ一覧・話者・トーン・ファイル名)** を `assets-source/audio/VOICE_SCRIPT.md` に書く。
+- **変更可能な範囲**: 上記の新規ファイルのみ。ゲームへの組み込み (再生処理) は Claude が `src/systems/audio.ts` で行う。
+- **完成条件**: 全ファイルが生成され、manifest と一致。`assets-source/audio/README.md` に生成方法・長さ・ピーク値を記録。
+- **優先度**: P2
+- **状況**: DONE
