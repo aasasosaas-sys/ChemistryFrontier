@@ -99,51 +99,49 @@ export function NucleusMonument() {
   );
 }
 
-/** 原子核シティの島の上の小物 (茂み・結晶・街灯)。マスと橋を避けた位置に置く */
+/** 原子核シティの島の上の小物。マスと橋を避けた位置に置く。
+ *  Codex (GPT-6.3-Astra) の DECOR_0xx があればそれを、無ければ簡易形状を表示する */
 function CityDecor() {
-  const spots = [
+  const spots: { a: number; r: number; k: string; rot?: number }[] = [
     { a: 45, r: 6.2, k: 'tree' }, { a: 135, r: 6.2, k: 'crystal' }, { a: 225, r: 6.2, k: 'tree' }, { a: 315, r: 6.2, k: 'crystal' },
     { a: 22, r: 6.5, k: 'lamp' }, { a: 112, r: 6.5, k: 'tree' }, { a: 202, r: 6.5, k: 'lamp' }, { a: 292, r: 6.5, k: 'tree' },
-    { a: 68, r: 6.4, k: 'bush' }, { a: 158, r: 6.4, k: 'bush' }, { a: 248, r: 6.4, k: 'bush' }, { a: 338, r: 6.4, k: 'bush' },
+    { a: 68, r: 6.4, k: 'bush' }, { a: 158, r: 6.4, k: 'bush' }, { a: 248, r: 6.4, k: 'bush' }, { a: 352, r: 6.6, k: 'bush' },
+    // 研究の街らしい小物 (広場の外周、マスと道の間)
+    { a: 30, r: 4.1, k: 'DECOR_001' }, { a: 60, r: 4.2, k: 'DECOR_003' }, { a: 120, r: 4.2, k: 'DECOR_004' }, { a: 150, r: 4.1, k: 'DECOR_010' },
+    { a: 210, r: 4.1, k: 'DECOR_005' }, { a: 240, r: 4.2, k: 'DECOR_002' }, { a: 338, r: 5.5, k: 'DECOR_011' }, { a: 330, r: 4.1, k: 'DECOR_012' },
   ];
   return (
     <group>
       {spots.map((s, i) => {
         const t = (s.a * Math.PI) / 180;
         const pos: [number, number, number] = [Math.cos(t) * s.r, 0.05, -Math.sin(t) * s.r];
+        // 小物の正面 (+Z) は既定のカメラ (南側) に向け、少しだけ角度をばらつかせる
+        const face = ((i % 5) - 2) * 0.18;
+        if (s.k.startsWith('DECOR_'))
+          return (
+            <group key={i} position={pos} rotation={[0, face, 0]} scale={1.5}>
+              <ModelSlot id={s.k} fallback={null} />
+            </group>
+          );
         if (s.k === 'tree')
           return (
-            <group key={i} position={pos}>
-              <mesh position={[0, 0.3, 0]} material={M.copper()}>
-                <cylinderGeometry args={[0.06, 0.09, 0.6, 6]} />
-              </mesh>
-              <mesh position={[0, 0.85, 0]} material={mat('#79a874', { rough: 1, flat: true })} castShadow>
-                <icosahedronGeometry args={[0.45, 0]} />
-              </mesh>
-              <mesh position={[0.15, 1.2, 0.05]} material={mat('#8fb98b', { rough: 1, flat: true })} castShadow>
-                <icosahedronGeometry args={[0.3, 0]} />
-              </mesh>
+            <group key={i} position={pos} rotation={[0, i, 0]}>
+              {/* DECOR_008 は Tree_A / Tree_B が左右に並ぶので、片方だけ表示して中心に寄せる */}
+              <group position={[i % 2 ? -0.38 : 0.38, 0, 0]} scale={1.6}>
+                <ModelSlot id="DECOR_008" hide={[i % 2 ? 'Tree_A' : 'Tree_B']} fallback={<PlainTree />} />
+              </group>
             </group>
           );
         if (s.k === 'crystal')
           return (
-            <group key={i} position={pos}>
-              {[0, 1, 2].map((j) => (
-                <mesh key={j} position={[(j - 1) * 0.22, 0.3 + j * 0.05, (j % 2) * 0.15]} rotation={[0.2 * (j - 1), j, 0.25 * (j - 1)]} scale={[0.14, 0.4 - j * 0.06, 0.14]} material={j % 2 ? M.crystalLilac() : M.crystal()} castShadow>
-                  <octahedronGeometry args={[1, 0]} />
-                </mesh>
-              ))}
+            <group key={i} position={pos} rotation={[0, i, 0]} scale={1.4}>
+              <ModelSlot id="DECOR_009" fallback={<PlainCrystal />} />
             </group>
           );
         if (s.k === 'lamp')
           return (
             <group key={i} position={pos}>
-              <mesh position={[0, 0.5, 0]} material={M.metal()}>
-                <cylinderGeometry args={[0.03, 0.04, 1, 6]} />
-              </mesh>
-              <mesh position={[0, 1.05, 0]} material={M.windowLit()}>
-                <sphereGeometry args={[0.1, 10, 8]} />
-              </mesh>
+              <ModelSlot id="DECOR_007" fallback={<PlainLamp />} />
             </group>
           );
         return (
@@ -152,6 +150,47 @@ function CityDecor() {
           </mesh>
         );
       })}
+    </group>
+  );
+}
+
+function PlainTree() {
+  return (
+    <group scale={0.62}>
+      <mesh position={[0, 0.3, 0]} material={M.copper()}>
+        <cylinderGeometry args={[0.06, 0.09, 0.6, 6]} />
+      </mesh>
+      <mesh position={[0, 0.85, 0]} material={mat('#79a874', { rough: 1, flat: true })} castShadow>
+        <icosahedronGeometry args={[0.45, 0]} />
+      </mesh>
+      <mesh position={[0.15, 1.2, 0.05]} material={mat('#8fb98b', { rough: 1, flat: true })} castShadow>
+        <icosahedronGeometry args={[0.3, 0]} />
+      </mesh>
+    </group>
+  );
+}
+
+function PlainCrystal() {
+  return (
+    <group>
+      {[0, 1, 2].map((j) => (
+        <mesh key={j} position={[(j - 1) * 0.22, 0.3 + j * 0.05, (j % 2) * 0.15]} rotation={[0.2 * (j - 1), j, 0.25 * (j - 1)]} scale={[0.14, 0.4 - j * 0.06, 0.14]} material={j % 2 ? M.crystalLilac() : M.crystal()} castShadow>
+          <octahedronGeometry args={[1, 0]} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+function PlainLamp() {
+  return (
+    <group>
+      <mesh position={[0, 0.5, 0]} material={M.metal()}>
+        <cylinderGeometry args={[0.03, 0.04, 1, 6]} />
+      </mesh>
+      <mesh position={[0, 1.05, 0]} material={M.windowLit()}>
+        <sphereGeometry args={[0.1, 10, 8]} />
+      </mesh>
     </group>
   );
 }
