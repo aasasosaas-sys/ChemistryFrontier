@@ -64,7 +64,11 @@ export function App() {
   useEffect(() => {
     (window as unknown as { __cf: unknown }).__cf = { game: useGame, settings: useSettings };
     // 開発用の通しプレイスクリプト (tools/dev/playthrough.mjs) が合成の組成を引くため
-    if (import.meta.env.DEV) (window as unknown as { __cfCompounds: unknown }).__cfCompounds = COMPOUNDS;
+    if (import.meta.env.DEV) {
+      (window as unknown as { __cfCompounds: unknown }).__cfCompounds = COMPOUNDS;
+      // 予告編の録画スクリプト (tools/dev/record-trailer.mjs) が実際のエンジンで場面を作るため
+      void import('@/game/engine').then((E) => ((window as unknown as { __cfEngine: unknown }).__cfEngine = E));
+    }
   }, []);
 
   return (

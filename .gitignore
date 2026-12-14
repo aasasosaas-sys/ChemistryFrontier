@@ -14,3 +14,7 @@ Thumbs.db
 *.blend2
 .vite/
 *.tsbuildinfo
+
+# 予告編の録画素材と書き出し (大きいので git 管理外。tools/dev/record-trailer.mjs で再生成できる)
+assets-source/marketing/footage/
+assets-source/marketing/*.mp4

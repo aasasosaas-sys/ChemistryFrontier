@@ -474,7 +474,7 @@ export function chooseMove(s: GameState, optionIndex: number): GameState {
 
 /** 移動アニメーション完了後に呼ぶ */
 export function arrive(s: GameState): GameState {
-  if (s.phase !== 'moving' || !s.movingPath) return s;
+  if (s.phase !== 'moving' || !s.movingPath || s.movingPath.length === 0) return s;
   const d = clone(s);
   const map = getMap(d.mapId);
   const p = cur(d);

@@ -13,7 +13,9 @@ export const DIE_FACE_NORMALS: Record<number, [number, number, number]> = {
 
 /** 指定の目が真上 (+Y) を向き、Y軸まわりに yaw だけ回った姿勢 */
 export function quaternionForFace(value: number, yaw = 0): THREE.Quaternion {
-  const n = new THREE.Vector3(...DIE_FACE_NORMALS[value]);
+  // 範囲外の値 (データの不整合など) で 3D 表示全体が止まらないよう、1〜6 に丸める
+  const face = DIE_FACE_NORMALS[value] ?? DIE_FACE_NORMALS[Math.min(6, Math.max(1, Math.round(value) || 1))];
+  const n = new THREE.Vector3(...face);
   const q = new THREE.Quaternion().setFromUnitVectors(n, new THREE.Vector3(0, 1, 0));
   const yawQ = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
   return yawQ.multiply(q);
