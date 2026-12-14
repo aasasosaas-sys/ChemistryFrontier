@@ -1,0 +1,23 @@
+{
+  "$comment": "3Dモデルの登録表。Codex が GLB を納品したら status を ready にする。ready 以外は仮モデル (src/models/placeholders) を表示。仕様は .ai/shared/ASSET_SPEC.md",
+  "models": [
+    { "id": "BUILDING_001", "name": "初期研究所 (基礎研究所)", "category": "buildings", "file": "/assets/models/buildings/BUILDING_001.glb", "status": "placeholder", "radius": 1.1, "height": 2.0, "levels": true },
+    { "id": "BUILDING_002", "name": "元素分析研究所 (元素分析センター)", "category": "buildings", "file": "/assets/models/buildings/BUILDING_002.glb", "status": "placeholder", "radius": 1.1, "height": 2.2, "levels": true },
+    { "id": "BUILDING_003", "name": "化学工場 (製鉄所)", "category": "buildings", "file": "/assets/models/buildings/BUILDING_003.glb", "status": "placeholder", "radius": 1.2, "height": 2.4, "levels": true },
+    { "id": "BUILDING_004", "name": "電池研究所", "category": "buildings", "file": "/assets/models/buildings/BUILDING_004.glb", "status": "placeholder", "radius": 1.1, "height": 2.0, "levels": true },
+    { "id": "BUILDING_005", "name": "結晶研究所", "category": "buildings", "file": "/assets/models/buildings/BUILDING_005.glb", "status": "placeholder", "radius": 1.1, "height": 2.2, "levels": true },
+    { "id": "BUILDING_006", "name": "同位体研究所", "category": "buildings", "file": "/assets/models/buildings/BUILDING_006.glb", "status": "placeholder", "radius": 1.1, "height": 2.2, "levels": true },
+    { "id": "VEHICLE_001", "name": "研究探査機", "category": "vehicles", "file": "/assets/models/vehicles/VEHICLE_001.glb", "status": "placeholder", "radius": 0.55, "height": 0.7, "levels": false },
+    { "id": "PROP_001", "name": "オリジナルサイコロ", "category": "props", "file": "/assets/models/props/PROP_001.glb", "status": "placeholder", "radius": 0.35, "height": 0.5, "levels": false },
+    { "id": "TILE_001", "name": "元素マス", "category": "environment", "file": "/assets/models/environment/TILE_001.glb", "status": "placeholder", "radius": 1.1, "height": 0.3, "levels": false },
+    { "id": "TILE_002", "name": "研究施設マス", "category": "environment", "file": "/assets/models/environment/TILE_002.glb", "status": "placeholder", "radius": 1.1, "height": 0.3, "levels": false },
+    { "id": "TILE_003", "name": "カードマス", "category": "environment", "file": "/assets/models/environment/TILE_003.glb", "status": "placeholder", "radius": 1.1, "height": 0.3, "levels": false },
+    { "id": "CHEM_001", "name": "原子構造モデル", "category": "chemistry", "file": "/assets/models/chemistry/CHEM_001.glb", "status": "placeholder", "radius": 1.5, "height": 3.0, "levels": false },
+    { "id": "CHEM_002", "name": "水分子", "category": "chemistry", "file": "/assets/models/chemistry/CHEM_002.glb", "status": "placeholder", "radius": 1.5, "height": 1.5, "levels": false },
+    { "id": "CHEM_003", "name": "二酸化炭素分子", "category": "chemistry", "file": "/assets/models/chemistry/CHEM_003.glb", "status": "placeholder", "radius": 1.5, "height": 1.0, "levels": false },
+    { "id": "CHEM_004", "name": "アンモニア分子", "category": "chemistry", "file": "/assets/models/chemistry/CHEM_004.glb", "status": "placeholder", "radius": 1.5, "height": 1.5, "levels": false },
+    { "id": "CHEM_005", "name": "塩化ナトリウム結晶", "category": "chemistry", "file": "/assets/models/chemistry/CHEM_005.glb", "status": "placeholder", "radius": 4.0, "height": 6.0, "levels": false },
+    { "id": "CHEM_006", "name": "ダイヤモンド結晶", "category": "chemistry", "file": "/assets/models/chemistry/CHEM_006.glb", "status": "placeholder", "radius": 2.6, "height": 3.6, "levels": false },
+    { "id": "CHEM_007", "name": "黒鉛結晶", "category": "chemistry", "file": "/assets/models/chemistry/CHEM_007.glb", "status": "placeholder", "radius": 3.0, "height": 7.0, "levels": false }
+  ]
+}

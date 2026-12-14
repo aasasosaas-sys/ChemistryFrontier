@@ -1,0 +1,16 @@
+node_modules/
+dist/
+tools/node/
+coverage/
+test-results/
+playwright-report/
+*.log
+.env
+.env.*
+*.local
+.DS_Store
+Thumbs.db
+*.blend1
+*.blend2
+.vite/
+*.tsbuildinfo

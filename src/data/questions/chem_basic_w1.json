@@ -1,0 +1,323 @@
+[
+  {
+    "id": "CB-ATOM-001", "subject": "chem-basic", "unit": "atom-structure", "difficulty": 2, "type": "choice",
+    "prompt": "原子番号が表しているものはどれか。",
+    "choices": ["原子核中の陽子の数", "原子核中の中性子の数", "陽子の数と中性子の数の和", "電子殻の数"],
+    "answer": 0,
+    "wrongReasons": ["", "中性子の数は同じ元素でも同位体ごとに異なるので、元素を区別する番号にはならない。", "陽子の数と中性子の数の和は質量数である。", "電子殻の数は周期 (横の行) と対応する。"],
+    "explanation": "原子番号 = 陽子の数。元素の種類は陽子の数で決まる。電気的に中性な原子では電子の数も原子番号に等しい。",
+    "hint": "元素の種類を決めている粒子は何か。", "timeSec": 20, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-ATOM-002", "subject": "chem-basic", "unit": "atom-structure", "difficulty": 2, "type": "numeric",
+    "prompt": "質量数23、原子番号11のナトリウム原子に含まれる中性子の数はいくつか。",
+    "answer": 12, "tolerance": 0, "unitLabel": "個",
+    "wrongReason": "質量数 = 陽子の数 + 中性子の数 なので、中性子の数 = 23 − 11 で求める。",
+    "explanation": "中性子の数 = 質量数 − 原子番号 = 23 − 11 = 12。",
+    "hint": "質量数は陽子と中性子の数の和。", "timeSec": 30, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-ATOM-003", "subject": "chem-basic", "unit": "isotope", "difficulty": 2, "type": "choice",
+    "prompt": "同位体の説明として正しいものはどれか。",
+    "choices": ["同じ元素の単体で、性質が異なるもの", "原子番号が同じで、質量数が異なる原子", "質量数が同じで、原子番号が異なる原子", "中性子の数が同じで、陽子の数が異なる原子"],
+    "answer": 1,
+    "wrongReasons": ["これは同素体 (例: ダイヤモンドと黒鉛) の説明。", "", "原子番号が異なれば別の元素であり、同位体ではない。", "陽子の数が異なれば別の元素になる。"],
+    "explanation": "同位体は、陽子の数 (原子番号) が同じで中性子の数が異なるため質量数が異なる原子どうし。例: ¹H, ²H, ³H。",
+    "hint": "「同じ位置 (周期表の同じ場所)」に入る原子。", "timeSec": 25, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-ATOM-004", "subject": "chem-basic", "unit": "isotope", "difficulty": 3, "type": "truefalse",
+    "prompt": "同じ元素の同位体どうしは、化学的性質がほぼ同じである。",
+    "answer": true,
+    "wrongReason": "化学的性質は主に電子配置 (価電子) で決まる。同位体は陽子数・電子数が同じなので化学的性質はほぼ同じで、違うのは質量。",
+    "explanation": "正しい。同位体は電子配置が同じなので化学的性質はほぼ等しい。質量が異なるため、物理的性質 (密度など) にはわずかな違いがある。",
+    "timeSec": 20, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-ATOM-005", "subject": "chem-basic", "unit": "atom-structure", "difficulty": 3, "type": "choice",
+    "prompt": "電子1個の質量は、陽子1個の質量のおよそ何分の1か。",
+    "choices": ["約2分の1", "約18分の1", "約1840分の1", "約18万分の1"],
+    "answer": 2,
+    "wrongReasons": ["電子は陽子よりはるかに軽い。", "桁が2つ足りない。", "", "大きすぎる。陽子と中性子の質量はほぼ等しく、電子はその約1/1840。"],
+    "explanation": "電子の質量は陽子の約1/1840。そのため原子の質量はほぼ原子核 (陽子+中性子) で決まり、質量数で表せる。",
+    "timeSec": 20, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-ATOM-006", "subject": "chem-basic", "unit": "ion", "difficulty": 2, "type": "numeric",
+    "prompt": "塩素の原子番号は17である。塩化物イオン Cl⁻ がもつ電子の数はいくつか。",
+    "answer": 18, "tolerance": 0, "unitLabel": "個",
+    "wrongReason": "Cl⁻ は塩素原子が電子を1個受け取ってできた陰イオン。電子の数は 17 + 1。",
+    "explanation": "Cl 原子の電子は17個。Cl⁻ は電子を1個受け取っているので 18 個 (アルゴン Ar と同じ電子配置)。",
+    "hint": "陰イオンは電子を受け取ってできる。", "timeSec": 25, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-ATOM-007", "subject": "chem-basic", "unit": "electron-config", "difficulty": 2, "type": "choice",
+    "prompt": "酸素原子 O (原子番号8) の電子配置として正しいものはどれか。",
+    "choices": ["K殻 2, L殻 6", "K殻 2, L殻 8", "K殻 8", "K殻 2, L殻 4, M殻 2"],
+    "answer": 0,
+    "wrongReasons": ["", "電子の合計が10個になり、これは Ne の電子配置 (または O²⁻)。", "K殻に入る電子は最大2個。", "L殻 (最大8個) に空きがあるのに M殻に入っている。"],
+    "explanation": "電子は内側の殻から入る。K殻の最大収容数は2、L殻は8。8個の電子は K2・L6。最外殻電子 (価電子) は6個。",
+    "timeSec": 25, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-ATOM-008", "subject": "chem-basic", "unit": "electron-config", "difficulty": 2, "type": "numeric",
+    "prompt": "アルミニウム Al (原子番号13) の価電子の数はいくつか。",
+    "answer": 3, "tolerance": 0, "unitLabel": "個",
+    "wrongReason": "13個の電子は K2・L8・M3 と入る。最外殻 M殻の3個が価電子。",
+    "explanation": "Al の電子配置は K2 L8 M3。価電子は3個で、これを放出して Al³⁺ になりやすい。",
+    "timeSec": 25, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-ATOM-009", "subject": "chem-basic", "unit": "electron-config", "difficulty": 3, "type": "choice",
+    "prompt": "貴ガス (He, Ne, Ar など) の価電子の数は、高校化学基礎ではいくつとして扱うか。",
+    "choices": ["0", "2", "8", "族の番号と同じ18"],
+    "answer": 0,
+    "wrongReasons": ["", "He の最外殻電子数は2だが、価電子数ではない。", "Ne, Ar の最外殻電子数は8だが、価電子数ではない。", "族番号の1の位が価電子数になるのは典型元素の多くの場合。貴ガスは例外。"],
+    "explanation": "貴ガスは電子配置が安定で、ほとんど化学結合をつくらないため価電子の数を0とする。最外殻電子の数 (He:2, その他:8) と混同しないこと。",
+    "timeSec": 25, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-PT-001", "subject": "chem-basic", "unit": "periodic-table", "difficulty": 1, "type": "choice",
+    "prompt": "周期表の同じ縦の列 (族) に属する元素どうしを何というか。",
+    "choices": ["同族元素", "同位体", "同素体", "遷移元素"],
+    "answer": 0,
+    "wrongReasons": ["", "同位体は同じ元素で質量数が異なる原子。", "同素体は同じ元素からなる性質の異なる単体。", "遷移元素は3〜12族の元素の総称。"],
+    "explanation": "同じ族の元素は同族元素とよばれ、価電子の数が等しいため化学的性質が似ている。",
+    "timeSec": 15, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-PT-002", "subject": "chem-basic", "unit": "periodic-table", "difficulty": 1, "type": "choice",
+    "prompt": "次のうち、ハロゲンに属する元素はどれか。",
+    "choices": ["Na", "Ar", "Cl", "Ca"],
+    "answer": 2,
+    "wrongReasons": ["Na は1族のアルカリ金属。", "Ar は18族の貴ガス。", "", "Ca は2族のアルカリ土類金属。"],
+    "explanation": "ハロゲンは17族元素 (F, Cl, Br, I など)。価電子7個で、電子1個を受け取り1価の陰イオンになりやすい。",
+    "timeSec": 15, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-PT-003", "subject": "chem-basic", "unit": "ion", "difficulty": 2, "type": "choice",
+    "prompt": "アルカリ金属の原子が最もなりやすいイオンはどれか。",
+    "choices": ["1価の陽イオン", "2価の陽イオン", "1価の陰イオン", "2価の陰イオン"],
+    "answer": 0,
+    "wrongReasons": ["", "2価の陽イオンになりやすいのは2族 (Mg, Ca など)。", "1価の陰イオンになりやすいのは17族 (ハロゲン)。", "2価の陰イオンになりやすいのは16族 (O, S)。"],
+    "explanation": "アルカリ金属 (H を除く1族) は価電子が1個。これを放出して貴ガスと同じ電子配置の1価の陽イオン (Li⁺, Na⁺, K⁺) になる。",
+    "timeSec": 15, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-PT-004", "subject": "chem-basic", "unit": "periodic-table", "difficulty": 3, "type": "truefalse",
+    "prompt": "遷移元素はすべて金属元素である。",
+    "answer": true,
+    "wrongReason": "遷移元素 (3〜12族) はすべて金属元素。非金属元素はすべて典型元素に含まれる。",
+    "explanation": "正しい。遷移元素はすべて金属元素で、同一周期の隣どうしでも性質が似ていることが多い。",
+    "timeSec": 20, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-PT-005", "subject": "chem-basic", "unit": "periodic-table", "difficulty": 3, "type": "choice",
+    "prompt": "H, He, Li, Na のうち、第一イオン化エネルギーが最も大きい元素はどれか。",
+    "choices": ["H", "He", "Li", "Na"],
+    "answer": 1,
+    "wrongReasons": ["H も比較的大きいが、閉殻の He のほうが大きい。", "", "アルカリ金属は電子1個を失いやすく、イオン化エネルギーは小さい。", "Na はアルカリ金属で、Li よりさらに小さい。"],
+    "explanation": "第一イオン化エネルギーは貴ガスで極大になり、He はすべての元素の中で最大。アルカリ金属は小さい。",
+    "hint": "電子を取り去りにくいのはどんな電子配置か。", "timeSec": 25, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-PT-006", "subject": "chem-basic", "unit": "periodic-table", "difficulty": 3, "type": "choice",
+    "prompt": "同じ周期の元素 (貴ガスを除く) では、原子番号が大きくなるにつれて原子半径はどうなる傾向があるか。",
+    "choices": ["小さくなる", "大きくなる", "変わらない", "周期的に増減する"],
+    "answer": 0,
+    "wrongReasons": ["", "大きくなるのは同じ族で下へ行くとき (電子殻が増える)。", "陽子数が増えて電子を引きつける力が強まるので変化する。", "同一周期内では一方向の傾向がある。"],
+    "explanation": "同一周期では最外殻は同じで、陽子の数が増えるほど電子が原子核に強く引きつけられるため原子半径は小さくなる。",
+    "timeSec": 25, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-ION-001", "subject": "chem-basic", "unit": "ion", "difficulty": 4, "type": "choice",
+    "prompt": "O²⁻, F⁻, Na⁺, Mg²⁺ はいずれも Ne と同じ電子配置である。イオン半径が最も大きいものはどれか。",
+    "choices": ["O²⁻", "F⁻", "Na⁺", "Mg²⁺"],
+    "answer": 0,
+    "wrongReasons": ["", "F⁻ は O²⁻ より陽子が1個多く、電子を強く引きつけるので小さい。", "Na⁺ は陽子11個で電子10個を引きつけるので小さい。", "Mg²⁺ は陽子が最も多く (12個)、4つの中で最も小さい。"],
+    "explanation": "同じ電子配置のイオンでは、原子番号 (陽子数) が小さいほど電子を引きつける力が弱く、イオン半径は大きい。よって O²⁻ > F⁻ > Na⁺ > Mg²⁺。",
+    "hint": "電子の数は全部10個。違うのは陽子の数。", "timeSec": 40, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-BOND-001", "subject": "chem-basic", "unit": "bonding", "difficulty": 2, "type": "choice",
+    "prompt": "次の元素のうち、電気陰性度が最も大きいものはどれか。",
+    "choices": ["O", "F", "Cl", "N"],
+    "answer": 1,
+    "wrongReasons": ["O は2番目に大きいが、F には及ばない。", "", "Cl は F と同じ17族だが、周期が下なので小さい。", "N は O, F より小さい。"],
+    "explanation": "電気陰性度は周期表の右上ほど大きい (貴ガスを除く)。F が全元素中で最大。",
+    "timeSec": 20, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-BOND-002", "subject": "chem-basic", "unit": "bonding", "difficulty": 2, "type": "choice",
+    "prompt": "イオン結合でできている物質はどれか。",
+    "choices": ["H₂O", "NaCl", "CO₂", "Cu"],
+    "answer": 1,
+    "wrongReasons": ["非金属元素どうしの共有結合でできた分子。", "", "非金属元素どうしの共有結合でできた分子。", "金属結合でできた単体。"],
+    "explanation": "イオン結合は主に金属元素と非金属元素の間に生じる。NaCl は Na⁺ と Cl⁻ が静電気的な引力 (クーロン力) で結びついたイオン結晶。",
+    "timeSec": 20, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-BOND-003", "subject": "chem-basic", "unit": "bonding", "difficulty": 3, "type": "choice",
+    "prompt": "共有結合の結晶に分類されるものはどれか。",
+    "choices": ["ダイヤモンド", "ドライアイス", "塩化ナトリウム", "鉄"],
+    "answer": 0,
+    "wrongReasons": ["", "CO₂ 分子が分子間力で集まった分子結晶。", "イオン結晶。", "金属結晶。"],
+    "explanation": "ダイヤモンドは C 原子が共有結合で立体網目状に結びついた共有結合の結晶。非常に硬く融点が高い。ほかに黒鉛、Si、SiO₂ など。",
+    "timeSec": 20, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-BOND-004", "subject": "chem-basic", "unit": "bonding", "difficulty": 2, "type": "choice",
+    "prompt": "金属が電気をよく導く理由として最も適切なものはどれか。",
+    "choices": ["自由電子が金属全体を動き回れるから", "陽イオンが自由に移動できるから", "共有電子対が多いから", "分子間力が強いから"],
+    "answer": 0,
+    "wrongReasons": ["", "金属結晶中の陽イオンは決まった位置に並んでおり、自由には動かない。", "金属結合は共有電子対ではなく自由電子による結合。", "金属は分子をつくらない。"],
+    "explanation": "金属原子の価電子は特定の原子に固定されず自由電子として結晶全体を動き回る。これが電気・熱の伝導性や展性・延性の理由。",
+    "timeSec": 20, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-MOL-001", "subject": "chem-basic", "unit": "molecule-shape", "difficulty": 3, "type": "numeric",
+    "prompt": "アンモニア NH₃ 分子の中心の N 原子がもつ非共有電子対は何組か。",
+    "answer": 1, "tolerance": 0, "unitLabel": "組",
+    "wrongReason": "N の価電子5個のうち3個は H との共有結合に使われ、残り2個が1組の非共有電子対になる。",
+    "explanation": "NH₃ は共有電子対3組と非共有電子対1組をもつ。電子対4組が四面体の方向に広がり、原子の並びは三角錐形になる。",
+    "timeSec": 30, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-MOL-002", "subject": "chem-basic", "unit": "molecule-shape", "difficulty": 2, "type": "choice",
+    "prompt": "二酸化炭素 CO₂ 分子の形はどれか。",
+    "choices": ["直線形", "折れ線形", "三角錐形", "正四面体形"],
+    "answer": 0,
+    "wrongReasons": ["", "折れ線形は H₂O など。", "三角錐形は NH₃ など。", "正四面体形は CH₄ など。"],
+    "explanation": "CO₂ は O=C=O の直線形。C=O 結合には極性があるが、直線形で極性が打ち消し合うため分子全体は無極性。",
+    "timeSec": 15, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-MOL-003", "subject": "chem-basic", "unit": "molecule-shape", "difficulty": 3, "type": "choice",
+    "prompt": "次の分子のうち、無極性分子はどれか。",
+    "choices": ["H₂O", "NH₃", "HCl", "CH₄"],
+    "answer": 3,
+    "wrongReasons": ["折れ線形で結合の極性が打ち消されず、極性分子。", "三角錐形で極性分子。", "異なる原子の二原子分子なので極性分子。", ""],
+    "explanation": "CH₄ は正四面体形で、4つの C–H 結合の極性が互いに打ち消し合うので無極性分子。",
+    "timeSec": 25, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-MOL-004", "subject": "chem-basic", "unit": "intermolecular", "difficulty": 3, "type": "choice",
+    "prompt": "水 H₂O の沸点が、同じ16族の水素化合物 H₂S などと比べて著しく高い主な理由はどれか。",
+    "choices": ["分子間に水素結合がはたらくから", "分子量が大きいから", "イオン結合をつくるから", "分子が直線形だから"],
+    "answer": 0,
+    "wrongReasons": ["", "H₂O (18) の分子量は H₂S (34) より小さい。", "H₂O は共有結合でできた分子。", "H₂O は折れ線形。"],
+    "explanation": "電気陰性度の大きい O に結合した H が、隣の分子の O と水素結合をつくる。水素結合はファンデルワールス力より強いため沸点が高い。",
+    "timeSec": 30, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-ION-002", "subject": "chem-basic", "unit": "ion", "difficulty": 3, "type": "choice",
+    "prompt": "酸化アルミニウムの組成式が Al₂O₃ になる理由として正しいものはどれか。",
+    "choices": ["Al³⁺ と O²⁻ の正負の電荷の総和が0になる最小の整数比が 2:3 だから", "Al 原子の価電子が2個だから", "O 原子が3個集まって安定な分子をつくるから", "Al と O の原子量の比が 2:3 だから"],
+    "answer": 0,
+    "wrongReasons": ["", "Al の価電子は3個で、Al³⁺ になる。", "組成式はイオンの数の比を表しており、分子の式ではない。", "原子量の比 (27:16) とは無関係。"],
+    "explanation": "(+3)×2 + (−2)×3 = 0。イオンからなる物質の組成式は、電荷の総和が0になる最も簡単な整数比で表す。",
+    "timeSec": 30, "gameEvents": ["quiz-tile", "synth"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-MOLE-001", "subject": "chem-basic", "unit": "mole", "difficulty": 2, "type": "numeric",
+    "prompt": "二酸化炭素 CO₂ の分子量を求めよ。(原子量 C = 12, O = 16)",
+    "answer": 44, "tolerance": 0,
+    "wrongReason": "分子量は構成原子の原子量の和。12 + 16 × 2 を計算する。",
+    "explanation": "CO₂ の分子量 = 12 + 16 × 2 = 44。",
+    "timeSec": 30, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-MOLE-002", "subject": "chem-basic", "unit": "mole", "difficulty": 3, "type": "numeric",
+    "prompt": "水 H₂O 9.0 g の物質量は何 mol か。(原子量 H = 1.0, O = 16)",
+    "answer": 0.5, "tolerance": 0.005, "unitLabel": "mol",
+    "wrongReason": "H₂O のモル質量は 18 g/mol。物質量 = 質量 ÷ モル質量 = 9.0 ÷ 18。",
+    "explanation": "モル質量 18 g/mol より、9.0 g ÷ 18 g/mol = 0.50 mol。",
+    "timeSec": 40, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-MOLE-003", "subject": "chem-basic", "unit": "mole", "difficulty": 2, "type": "choice",
+    "prompt": "アボガドロ定数の値に最も近いものはどれか。",
+    "choices": ["6.0 × 10²³ /mol", "6.0 × 10⁻²³ /mol", "22.4 /mol", "1.0 × 10¹⁴ /mol"],
+    "answer": 0,
+    "wrongReasons": ["", "指数の符号が逆。1 mol には非常に多くの粒子が含まれる。", "22.4 L/mol は標準状態の気体のモル体積。", "1.0 × 10⁻¹⁴ は水のイオン積 (mol/L)² と混同している。"],
+    "explanation": "アボガドロ定数 Nₐ = 6.02 × 10²³ /mol。物質 1 mol に含まれる粒子の数。",
+    "timeSec": 15, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-MOLE-004", "subject": "chem-basic", "unit": "mole", "difficulty": 2, "type": "numeric",
+    "prompt": "標準状態 (0 °C, 1.013 × 10⁵ Pa) で、気体 1 mol の体積は何 L か。",
+    "answer": 22.4, "tolerance": 0.05, "unitLabel": "L",
+    "wrongReason": "標準状態の気体のモル体積は、気体の種類によらず約 22.4 L/mol。",
+    "explanation": "標準状態では気体の種類によらず 1 mol あたり約 22.4 L (モル体積)。",
+    "timeSec": 20, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-RXN-001", "subject": "chem-basic", "unit": "reaction", "difficulty": 3, "type": "numeric",
+    "prompt": "2H₂ + O₂ → 2H₂O の反応で、水素 H₂ 4.0 mol が完全に反応したとき、生成する水 H₂O は何 mol か。",
+    "answer": 4, "tolerance": 0.05, "unitLabel": "mol",
+    "wrongReason": "係数の比 H₂ : H₂O = 2 : 2 = 1 : 1 なので、H₂ と同じ物質量の H₂O が生成する。",
+    "explanation": "反応式の係数の比は物質量の比を表す。H₂ : H₂O = 2 : 2 より 4.0 mol。",
+    "timeSec": 40, "gameEvents": ["quiz-tile", "synth"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-ATOM-010", "subject": "chem-basic", "unit": "isotope", "difficulty": 4, "type": "choice",
+    "prompt": "塩素の原子量が整数ではなく約 35.5 になる理由として正しいものはどれか。",
+    "choices": ["質量数35と37の同位体が一定の割合で存在し、その平均値だから", "塩素原子に電子が半分だけ含まれるから", "中性子の質量が陽子の半分だから", "塩素は二原子分子 Cl₂ をつくるから"],
+    "answer": 0,
+    "wrongReasons": ["", "電子の数は整数 (17個) である。", "中性子と陽子の質量はほぼ等しい。", "原子量は原子1個あたりの相対質量で、分子の形とは関係ない。"],
+    "explanation": "³⁵Cl (約76%) と ³⁷Cl (約24%) の相対質量の加重平均が約 35.5 になる。原子量は同位体の存在比を考慮した平均値。",
+    "timeSec": 30, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-ATOM-011", "subject": "chem-basic", "unit": "isotope", "difficulty": 2, "type": "choice",
+    "prompt": "互いに同素体である組み合わせはどれか。",
+    "choices": ["ダイヤモンドと黒鉛", "¹H と ²H", "水と氷", "一酸化炭素と二酸化炭素"],
+    "answer": 0,
+    "wrongReasons": ["", "同じ元素の原子で質量数が異なるもの、つまり同位体。", "同じ物質 H₂O の状態が異なるだけ。", "化合物どうしであり、単体ではない。"],
+    "explanation": "同素体は同じ元素からなる単体で性質が異なるもの。炭素 (ダイヤモンド・黒鉛・フラーレン)、酸素 (O₂・O₃)、硫黄、リン (SCOP) が代表例。",
+    "timeSec": 20, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-ATOM-012", "subject": "chem-basic", "unit": "atom-structure", "difficulty": 1, "type": "truefalse",
+    "prompt": "原子では、陽子の数と電子の数が等しい。",
+    "answer": true,
+    "wrongReason": "原子は電気的に中性。陽子 (正電荷) と電子 (負電荷) の数が等しいので全体の電荷が0になる。",
+    "explanation": "正しい。陽子の数と電子の数が異なる粒子はイオン。",
+    "timeSec": 15, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-ATOM-013", "subject": "chem-basic", "unit": "electron-config", "difficulty": 3, "type": "choice",
+    "prompt": "最外殻が M 殻で、そこに電子を2個もつ元素はどれか。",
+    "choices": ["Mg", "Ca", "Be", "Si"],
+    "answer": 0,
+    "wrongReasons": ["", "Ca は K2 L8 M8 N2 で、最外殻は N 殻。", "Be は K2 L2 で、最外殻は L 殻。", "Si は K2 L8 M4 で、M 殻の電子は4個。"],
+    "explanation": "Mg (原子番号12) は K2 L8 M2。第3周期・2族の元素。",
+    "timeSec": 25, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-PT-007", "subject": "chem-basic", "unit": "periodic-table", "difficulty": 2, "type": "choice",
+    "prompt": "炎色反応で黄色を示す元素はどれか。",
+    "choices": ["Na", "Li", "K", "Cu"],
+    "answer": 0,
+    "wrongReasons": ["", "Li は赤色。", "K は赤紫色。", "Cu は青緑色。"],
+    "explanation": "Na は黄色。主な炎色反応: Li 赤, Na 黄, K 赤紫, Ca 橙赤, Sr 紅, Ba 黄緑, Cu 青緑。",
+    "timeSec": 15, "gameEvents": ["quiz-tile", "event-flame"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-PT-008", "subject": "chem-basic", "unit": "periodic-table", "difficulty": 3, "type": "truefalse",
+    "prompt": "同じ族の元素では、原子番号が大きいほど第一イオン化エネルギーは大きい。",
+    "answer": false,
+    "wrongReason": "同族では下にいくほど最外殻が原子核から遠くなり、電子を取り去りやすくなる。つまりイオン化エネルギーは小さくなる。",
+    "explanation": "誤り。同族元素では原子番号が大きいほど第一イオン化エネルギーは小さい (陽イオンになりやすい)。",
+    "timeSec": 25, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  },
+  {
+    "id": "CB-BOND-005", "subject": "chem-basic", "unit": "bonding", "difficulty": 3, "type": "choice",
+    "prompt": "アンモニウムイオン NH₄⁺ ができるとき、N と 4つ目の H⁺ との間に生じる結合はどれか。",
+    "choices": ["配位結合", "イオン結合", "金属結合", "水素結合"],
+    "answer": 0,
+    "wrongReasons": ["", "NH₄⁺ 内部の N–H は共有結合の一種であり、イオン結合ではない。", "金属結合は金属原子どうしの結合。", "水素結合は分子間にはたらく引力で、イオン内部の結合ではない。"],
+    "explanation": "NH₃ の N の非共有電子対を H⁺ に一方的に提供してできる共有結合を配位結合という。できた4つの N–H 結合は区別できない。",
+    "timeSec": 25, "gameEvents": ["quiz-tile"], "verification": "claude-checked"
+  }
+]
