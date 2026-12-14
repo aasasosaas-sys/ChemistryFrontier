@@ -335,7 +335,7 @@ export function SettingsScreen() {
       {row('画質', seg(s.quality, [['low', '低'], ['medium', '中'], ['high', '高']] as [Quality, string][], (v) => s.set({ quality: v })), '低: 影なし。スマートフォンは低がおすすめ')}
       {row('色覚サポート配色', <Toggle on={s.colorblind} set={(v) => s.set({ colorblind: v })} />, 'マスの色を区別しやすい配色にします (形のエンブレムでも区別できます)')}
       {row('すべてのマス名を表示', <Toggle on={s.showTileLabels} set={(v) => s.set({ showTileLabels: v })} />)}
-      {row('効果音の音量', <input type="range" min={0} max={1} step={0.1} value={s.sfxVolume} onChange={(e) => s.set({ sfxVolume: Number(e.target.value) })} />, 'サウンドは今後のバージョンで追加予定')}
+      {row('効果音の音量', <input type="range" min={0} max={1} step={0.1} value={s.sfxVolume} onChange={(e) => s.set({ sfxVolume: Number(e.target.value) })} />, '効果音・BGM は Codex (ChatGPT) が制作。0 で無音')}
       {row('BGM の音量', <input type="range" min={0} max={1} step={0.1} value={s.bgmVolume} onChange={(e) => s.set({ bgmVolume: Number(e.target.value) })} />)}
       {row('チュートリアル', <button className="btn" onClick={() => s.set({ tutorialSeen: false })}>次のゲームでもう一度表示</button>)}
       <div className="panel__foot">

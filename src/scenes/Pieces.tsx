@@ -1,3 +1,4 @@
+import { sfx } from '@/systems/audio';
 import { Label3D } from './labels';
 
 import { useFrame } from '@react-three/fiber';
@@ -37,7 +38,7 @@ function PlayerPiece({ map, game, index }: { map: GameMap; game: GameState; inde
   }, [map, p.position, p.id, sameTile]);
 
   // 移動アニメーション: 経路全体を1本の曲線にして、加速→等速→減速 (easeInOut)
-  const anim = useRef<{ curve: THREE.CurvePath<THREE.Vector3>; t: number; duration: number; done: boolean } | null>(null);
+  const anim = useRef<{ curve: THREE.CurvePath<THREE.Vector3>; t: number; duration: number; done: boolean; steps: number; seg: number } | null>(null);
   const pathKey = moving ? game.movingPath!.join('>') : '';
   const lastKey = useRef('');
   if (moving && pathKey !== lastKey.current) {
@@ -45,7 +46,7 @@ function PlayerPiece({ map, game, index }: { map: GameMap; game: GameState; inde
     const ids = [p.position, ...game.movingPath!];
     const curve = pathCurve(map, ids);
     const duration = animMs(Math.min(4200, 380 + 320 * game.movingPath!.length)) / 1000;
-    anim.current = { curve, t: 0, duration, done: false };
+    anim.current = { curve, t: 0, duration, done: false, steps: game.movingPath!.length, seg: 0 };
   }
   if (!moving && lastKey.current !== '') {
     lastKey.current = '';
@@ -60,6 +61,12 @@ function PlayerPiece({ map, game, index }: { map: GameMap; game: GameState; inde
       a.t = a.duration <= 0 ? 1 : Math.min(1, a.t + dt / a.duration);
       const k = easeInOut(a.t);
       const pt = a.curve.getPointAt(k);
+      // マスを1つ通過するごとに足音 (曲線の長さはマス間でほぼ等しい)
+      const seg = Math.min(a.steps, Math.floor(k * a.steps + 0.15));
+      if (seg > a.seg) {
+        a.seg = seg;
+        sfx('step', { minGapMs: 0 });
+      }
       g.position.copy(pt);
       const tan = a.curve.getTangentAt(Math.min(0.999, k));
       const yaw = Math.atan2(tan.x, tan.z);

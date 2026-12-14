@@ -2,7 +2,7 @@
 // node tools/dev/screens.mjs http://127.0.0.1:5183
 import { chromium } from '@playwright/test';
 const url = process.argv[2] ?? 'http://127.0.0.1:5183';
-const out = 'docs/screenshots';
+const out = process.argv[3] ?? 'docs/screenshots';
 const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 async function page(w, h, mobile = false) {
   const p = await b.newPage({ viewport: { width: w, height: h }, isMobile: mobile, hasTouch: mobile });

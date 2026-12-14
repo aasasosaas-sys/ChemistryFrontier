@@ -2,6 +2,7 @@ import { COMPOUNDS } from '@/chemistry/compounds';
 import { Component, useEffect, type ReactNode } from 'react';
 import { GameCanvas } from '@/scenes/GameCanvas';
 import { LabelLayer } from '@/scenes/labels';
+import { useGameAudio } from '@/hooks/useGameAudio';
 import { cpuDelay, useGame } from '@/stores/gameStore';
 import { useSettings } from '@/stores/settingsStore';
 import { TitleScreen } from '@/components/screens/TitleScreen';
@@ -51,6 +52,7 @@ export function App() {
   const textScale = useSettings((s) => s.textScale);
   const reduceMotion = useSettings((s) => s.reduceMotion);
   useCpuDriver();
+  useGameAudio();
 
   useEffect(() => {
     document.documentElement.style.setProperty('--text-scale', String(textScale));
