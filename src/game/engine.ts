@@ -278,8 +278,9 @@ export function useElement(s: GameState, symbol: string): GameState {
       const sym = withRng(d, (rng) => pick(rng, owned));
       target.elements[sym] -= 1;
       if (target.elements[sym] === 0) delete target.elements[sym];
-      p.elements[sym] = (p.elements[sym] ?? 0) + 1;
-      lines.push(`${target.name} から ${sym} を1つ奪った`);
+      // 奪った元素も「入手」として扱う (初めてなら発見ボーナスと図鑑登録)
+      const got = gainElement(d, p, sym);
+      lines.push(`${target.name} から ${sym} を1つ奪った${got.includes('新発見') ? ` (${got})` : ''}`);
       break;
     }
   }
@@ -698,13 +699,16 @@ export function buyCard(s: GameState, cardId: string): GameState {
   const t = d.pending[0];
   if (t.kind === 'shop') t.offers = t.offers.filter((c) => c !== cardId);
   log(d, `${p.name} がカード「${card.name}」を購入`);
-  if (p.hand.length > BALANCE.handLimit) d.pending.splice(1, 0, { kind: 'discard' });
+  // 手札が上限を超えたら、ショップを出た後に捨てる処理を1回だけ入れる
+  // (discardCard は上限以下になるまで閉じないので、2枚超過しても1回でよい)
+  if (p.hand.length > BALANCE.handLimit && !d.pending.some((x) => x.kind === 'discard')) d.pending.splice(1, 0, { kind: 'discard' });
   return d;
 }
 
 export function discardCard(s: GameState, handIndex: number): GameState {
   const top = topPending(s);
   if (!top || top.kind !== 'discard') return s;
+  if (handIndex < 0 || handIndex >= s.players[s.current].hand.length) return s;
   const d = clone(s);
   const p = cur(d);
   p.hand.splice(handIndex, 1);

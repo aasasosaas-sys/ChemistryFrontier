@@ -1,4 +1,5 @@
-import { Html } from '@react-three/drei';
+import { Label3D } from './labels';
+
 import { useFrame } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
@@ -79,11 +80,11 @@ function PlayerPiece({ map, game, index }: { map: GameMap; game: GameState; inde
     <group ref={ref} position={restPos}>
       <ModelSlot id="VEHICLE_001" playerColor={p.color} fallback={<Probe color={p.color} moving={moving} active={isCurrent} />} />
       {isCurrent && (
-        <Html position={[0, 1.35, 0]} center distanceFactor={18} style={{ pointerEvents: 'none' }}>
+        <Label3D position={[0, 1.35, 0]} distanceFactor={18}>
           <div className="piece-tag" style={{ borderColor: p.color }}>
             {p.name}
           </div>
-        </Html>
+        </Label3D>
       )}
     </group>
   );
@@ -154,12 +155,12 @@ export function DiceLayer({ map, game }: { map: GameMap; game: GameState }) {
         <RollingDie key={`${key}-${i}`} value={v} index={i} count={game.dice!.length} rollKey={key} />
       ))}
       {!animating && game.phase === 'choosePath' && (
-        <Html position={[0, 1.4, 0]} center distanceFactor={16} style={{ pointerEvents: 'none' }}>
+        <Label3D position={[0, 1.4, 0]} distanceFactor={16}>
           <div className="dice-total">
             {total}
             <small>マス</small>
           </div>
-        </Html>
+        </Label3D>
       )}
     </group>
   );
@@ -207,7 +208,7 @@ export function MoveOptions({ map, game }: { map: GameMap; game: GameState }) {
                 <cylinderGeometry args={[1.15, 1.15, 1.2, 6]} />
               </mesh>
             )}
-            <Html position={[0, 1.9, 0]} center distanceFactor={20} zIndexRange={[20, 10]}>
+            <Label3D position={[0, 1.9, 0]} distanceFactor={20} zRange={[20, 10]} interactive>
               <button
                 className={`option-chip${o.hitsDestination ? ' is-dest' : ''}${hover === i ? ' is-hover' : ''}`}
                 disabled={!isHuman}
@@ -218,7 +219,7 @@ export function MoveOptions({ map, game }: { map: GameMap; game: GameState }) {
                 {o.hitsDestination ? '目的地' : t.name}
                 <span>{o.path.length}マス</span>
               </button>
-            </Html>
+            </Label3D>
           </group>
         );
       })}
@@ -264,9 +265,9 @@ export function DestinationMarker({ map, game }: { map: GameMap; game: GameState
           <meshStandardMaterial color="#f0b35a" emissive="#f0b35a" emissiveIntensity={0.35} metalness={0.4} roughness={0.3} />
         </mesh>
       </group>
-      <Html position={[0, 4.1, 0]} center distanceFactor={24} style={{ pointerEvents: 'none' }}>
+      <Label3D position={[0, 4.1, 0]} distanceFactor={24}>
         <div className="dest-tag">目的地: {t.name}</div>
-      </Html>
+      </Label3D>
     </group>
   );
 }

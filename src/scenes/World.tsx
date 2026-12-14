@@ -1,4 +1,5 @@
-import { Html } from '@react-three/drei';
+import { Label3D } from './labels';
+
 import { useFrame } from '@react-three/fiber';
 import { memo, useMemo, useRef } from 'react';
 import * as THREE from 'three';
@@ -119,13 +120,13 @@ const TilePad = memo(function TilePad({
         )}
       </group>
       {(hovered || labels || tile.landmark) && (
-        <Html position={[0, tile.type === 'facility' ? 2.6 : 1.5, 0]} center distanceFactor={22} zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
+        <Label3D position={[0, tile.type === 'facility' ? 2.6 : 1.5, 0]} distanceFactor={22} zRange={[10, 0]}>
           <div className={`tile-label${hovered ? ' is-hovered' : ''}${tile.landmark && !hovered && !labels ? ' is-landmark' : ''}`}>
             <span className="tile-label__type" style={{ background: color }}>{TILE_LABEL[tile.type]}</span>
             {tile.name}
             {owner !== null && fac && <span className="tile-label__lv">Lv.{level}</span>}
           </div>
-        </Html>
+        </Label3D>
       )}
     </group>
   );
@@ -202,12 +203,12 @@ function FogCloud({ area }: { area: Area }) {
           </mesh>
         ))}
       </group>
-      <Html position={[0, 3.2, 0]} center distanceFactor={26} style={{ pointerEvents: 'none' }}>
+      <Label3D position={[0, 3.2, 0]} distanceFactor={26}>
         <div className="fog-label">
           <div className="fog-label__title">未探索: {area.name}</div>
           {area.unlock && <div className="fog-label__cond">解放条件: {conditionText(area.unlock)}</div>}
         </div>
-      </Html>
+      </Label3D>
     </group>
   );
 }

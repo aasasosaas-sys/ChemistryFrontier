@@ -1,5 +1,7 @@
+import { COMPOUNDS } from '@/chemistry/compounds';
 import { Component, useEffect, type ReactNode } from 'react';
 import { GameCanvas } from '@/scenes/GameCanvas';
+import { LabelLayer } from '@/scenes/labels';
 import { cpuDelay, useGame } from '@/stores/gameStore';
 import { useSettings } from '@/stores/settingsStore';
 import { TitleScreen } from '@/components/screens/TitleScreen';
@@ -58,12 +60,15 @@ export function App() {
   // 開発・E2E 用: window.__cf からストアを参照できる (本番でも無害な読み取り用途)
   useEffect(() => {
     (window as unknown as { __cf: unknown }).__cf = { game: useGame, settings: useSettings };
+    // 開発用の通しプレイスクリプト (tools/dev/playthrough.mjs) が合成の組成を引くため
+    if (import.meta.env.DEV) (window as unknown as { __cfCompounds: unknown }).__cfCompounds = COMPOUNDS;
   }, []);
 
   return (
     <div className="app">
       <CanvasBoundary>
         <GameCanvas />
+        <LabelLayer />
       </CanvasBoundary>
       {screen === 'title' && <TitleScreen />}
       {screen === 'setup' && <SetupScreen />}

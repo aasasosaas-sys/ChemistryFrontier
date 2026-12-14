@@ -33,6 +33,9 @@ button:disabled { cursor: not-allowed; }
 
 .app { position: fixed; inset: 0; }
 .game-canvas { position: absolute !important; inset: 0; touch-action: none; z-index: 0; isolation: isolate; }
+/* 3Dラベル (src/scenes/labels.tsx)。キャンバスの上・HUD の下 */
+.label-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; contain: strict; }
+.label3d { position: absolute; left: 0; top: 0; will-change: transform; white-space: nowrap; }
 .screen, .hud { z-index: 10; }
 .webgl-error { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; background: var(--paper); }
 
