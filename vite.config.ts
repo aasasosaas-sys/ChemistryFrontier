@@ -4,6 +4,8 @@ import { fileURLToPath, URL } from 'node:url';
 
 // Vite設定: ブラウザ版。将来PWA化する際は vite-plugin-pwa を追加予定 (DECISIONS.md D-008)
 export default defineConfig({
+  // GitHub Pages ではリポジトリ名のサブパス配信になるため、ビルド時に VITE_BASE で指定する (例: /ChemistryFrontier/)
+  base: process.env.VITE_BASE ?? '/',
   plugins: [react()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { port: 5183, strictPort: true },

@@ -8,7 +8,7 @@
 - **共同開発**: Claude Code (エンジン・統合・UI) + OpenAI Codex (3Dモデル・レビュー・検証・バランス)。ルールは CLAUDE.md / AGENTS.md
 - **元の指示書**: ユーザーから受け取った統合開発指示書 (全30章)。整理版が `SPEC.md`
 - **ユーザーの方針**: 費用の発生・外部公開 (GitHub push 含む)・破壊的操作は事前確認。通常の実装判断は自律的に進める
-- **パス**: `C:\Users\takum\Documents\Codex\2026-12-14\new-chat-2\ChemistryFrontier`
+- **パス**: リポジトリのルート (クローンした場所。開発機では `Documents\Codex\...\ChemistryFrontier`)
 
 ## ドキュメントの地図 (二重管理を避けるため、各情報の正はここ)
 

@@ -52,7 +52,8 @@ interface SlotOptions {
 
 function GltfModel({ entry, level, playerColor, accentColor, hide, clip }: { entry: ModelEntry } & SlotOptions) {
   // Draco デコーダを外部 CDN から取得しないよう useDraco=false
-  const gltf = useGLTF(entry.file, false);
+  // models.json のパスは "/assets/..." 形式。GitHub Pages などサブパス配信でも動くよう BASE_URL を前置する
+  const gltf = useGLTF(`${import.meta.env.BASE_URL}${entry.file.replace(/^\//, '')}`, false);
   const hideKey = hide?.join(',') ?? '';
   const scene = useMemo(() => {
     const root = gltf.scene.clone(true);
