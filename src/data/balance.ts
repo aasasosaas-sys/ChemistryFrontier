@@ -71,6 +71,30 @@ export const BALANCE = {
     goldHeldValue: 1500,
   },
 
+  /** 化学の奇跡: 起きた偶然をゲームが拾って祝う (ゲーム実況の分析より。docs/design/RESEARCH.md) */
+  miracle: {
+    exactArrivalFunds: 1000, // 出目ぴったりで目的地に到着
+    exactArrivalRp: 20,
+    doublesCards: 1, // 複数のサイコロがゾロ目
+    gatherRp: 15, // 3人以上が同じマスにそろった (全員に)
+    atomicSyncExtra: 1, // 元素マスで出目の合計 = 得た元素の原子番号 → もう1個
+  },
+
+  /** 元素コレクション: 同じ族・周期の元素をそろえる (周期表を覚えるほど有利) */
+  collection: {
+    funds: 1000,
+    rp: 40,
+  },
+
+  /** 最終決戦: 最後の数ターンは目的地の報酬が増える */
+  finale: {
+    turns: 3,
+    destinationMultiplier: 2,
+  },
+
+  /** 決算で最下位のプレイヤーはカードを1枚引く (大差がつきすぎないように) */
+  catchUpCards: 1,
+
   cpu: {
     /** 施設購入後に残しておきたい資金 */
     reserveFunds: 2500,

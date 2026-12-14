@@ -1,5 +1,5 @@
 import type {
-  Buff, GameMap, GameState, LogEntry, Pending, Player, PlayerSetup, Reward, SettlementReport, Tile,
+  Buff, GameMap, GameState, LogEntry, Pending, Player, PlayerSetup, Reward, SettlementReport, SettlementRow, Tile,
 } from '@/types/game';
 import { BALANCE, type GameLength } from '@/data/balance';
 import { CARD_MAP, CARDS, UNCOMMON_POOL } from '@/data/cards';
@@ -8,6 +8,7 @@ import { FACILITY_MAP } from '@/data/facilities';
 import { SCIENTISTS, SCIENTIST_MAP } from '@/data/scientists';
 import { ELEMENT_MAP, ELEMENTS } from '@/chemistry/elements';
 import { COMPOUND_MAP } from '@/chemistry/compounds';
+import { COLLECTIONS } from '@/data/collections';
 import { QUESTIONS } from '@/questions/bank';
 import { checkCondition, computeMoveOptions, distance, getTile, shortestPath } from './movement';
 import { nextFloat, pick, rollDie, weightedPick, type Rng } from './rng';
@@ -45,8 +46,8 @@ function log(d: GameState, text: string, player = d.current) {
   if (d.log.length > 200) d.log.splice(0, d.log.length - 200);
 }
 
-function notice(d: GameState, title: string, lines: string[], tone: 'good' | 'bad' | 'info' = 'info') {
-  d.pending.push({ kind: 'notice', title, lines, tone });
+function notice(d: GameState, title: string, lines: string[], tone: 'good' | 'bad' | 'info' = 'info', big?: string) {
+  d.pending.push(big ? { kind: 'notice', title, lines, tone, big } : { kind: 'notice', title, lines, tone });
 }
 
 function addFunds(p: Player, amount: number) {
@@ -76,15 +77,56 @@ function gainElement(d: GameState, p: Player, symbol: string): string {
     addFunds(p, BALANCE.tiles.discoveryFunds);
     p.rp += BALANCE.tiles.discoveryRp;
     log(d, `${p.name} が新元素 ${name} (${symbol}) を発見`, p.id);
+    checkCollections(d, p);
     return `${name} (${symbol}) を新発見! 資金+${BALANCE.tiles.discoveryFunds} 研究ポイント+${BALANCE.tiles.discoveryRp}`;
   }
   return `${name} (${symbol}) を入手`;
 }
 
+/** 新しく完成した元素コレクションを祝う */
+function checkCollections(d: GameState, p: Player) {
+  const done = (p.collections ??= []);
+  for (const c of COLLECTIONS) {
+    if (done.includes(c.id) || !c.members.every((m) => p.discovered.includes(m))) continue;
+    done.push(c.id);
+    addFunds(p, BALANCE.collection.funds);
+    p.rp += BALANCE.collection.rp;
+    log(d, `${p.name} が元素コレクション「${c.name}」を達成`, p.id);
+    notice(
+      d,
+      `コレクション達成: ${c.name}`,
+      [`${c.members.join(' ・ ')} がそろった!`, c.science, `研究資金 +${BALANCE.collection.funds.toLocaleString()}  研究ポイント +${BALANCE.collection.rp}`],
+      'good',
+      'コンプリート!',
+    );
+  }
+}
+
+/** 最終決戦 (最後の数ターン) か */
+export function isFinale(s: GameState): boolean {
+  return s.config.maxTurns > 0 && s.turn > s.config.maxTurns - BALANCE.finale.turns;
+}
+
+/** ターンを1つ進める。最終決戦に入った瞬間は大きく告知する */
+function advanceTurn(d: GameState) {
+  const before = isFinale(d);
+  d.turn += 1;
+  if (!before && isFinale(d)) {
+    log(d, `最終決戦! 残り${BALANCE.finale.turns}ターン`);
+    notice(
+      d,
+      '最終決戦',
+      [`残り${BALANCE.finale.turns}ターン。ここからは目的地の報酬が${BALANCE.finale.destinationMultiplier}倍!`, '最後まで逆転のチャンスがある。'],
+      'info',
+      '最終決戦!',
+    );
+  }
+}
+
 function drawCard(d: GameState, p: Player): string {
   const card = withRng(d, (rng) => weightedPick(rng, CARDS));
   p.hand.push(card.id);
-  if (p.hand.length > BALANCE.handLimit) d.pending.push({ kind: 'discard' });
+  if (p.hand.length > BALANCE.handLimit && !d.pending.some((x) => x.kind === 'discard')) d.pending.push({ kind: 'discard' });
   return `カード「${card.name}」を入手`;
 }
 
@@ -398,6 +440,12 @@ function startMove(d: GameState, map: GameMap, dice: number[]): GameState {
   }
   d.phase = 'choosePath';
   log(d, `${p.name} の出目: ${dice.join(' + ')}${d.bonusSteps ? ` (+${d.bonusSteps})` : ''}`);
+  // 奇跡: ゾロ目
+  if (dice.length >= 2 && dice.every((x) => x === dice[0])) {
+    const got = Array.from({ length: BALANCE.miracle.doublesCards }, () => drawCard(d, p));
+    log(d, `${p.name} がゾロ目 (${dice.join('・')})`);
+    notice(d, 'ゾロ目', [`${dice.length}個のサイコロがすべて ${dice[0]}!`, ...got], 'good', 'ゾロ目!');
+  }
   return d;
 }
 
@@ -432,6 +480,7 @@ export function arrive(s: GameState): GameState {
   const p = cur(d);
   const path = d.movingPath!;
   const end = path[path.length - 1];
+  const steps = (d.dice ?? []).reduce((a, b) => a + b, 0) + d.bonusSteps;
   p.prevPosition = path.length >= 2 ? path[path.length - 2] : p.position;
   p.position = end;
   d.movingPath = null;
@@ -441,14 +490,40 @@ export function arrive(s: GameState): GameState {
 
   // 目的地到着
   if (end === d.destination) {
-    const funds = BALANCE.destination.funds + BALANCE.destination.fundsPerTurn * d.turn;
+    const mult = isFinale(d) ? BALANCE.finale.destinationMultiplier : 1;
+    const funds = (BALANCE.destination.funds + BALANCE.destination.fundsPerTurn * d.turn) * mult;
     addFunds(p, funds);
-    p.rp += BALANCE.destination.rp;
+    p.rp += BALANCE.destination.rp * mult;
     p.destinationsReached += 1;
     const old = getTile(map, end).name;
     d.destination = chooseDestination(d, map, end);
-    log(d, `${p.name} が目的地「${old}」に一番乗り!`);
-    notice(d, '目的地に到着!', [`「${old}」に一番乗りした。`, `研究資金 +${funds.toLocaleString()}`, `研究ポイント +${BALANCE.destination.rp}`, `次の目的地:「${getTile(map, d.destination).name}」`], 'good');
+    // 奇跡: 出目ぴったりで到着 (途中で止まらずに残り歩数0)
+    const exact = path.length === steps;
+    if (exact) {
+      addFunds(p, BALANCE.miracle.exactArrivalFunds);
+      p.rp += BALANCE.miracle.exactArrivalRp;
+    }
+    log(d, `${p.name} が目的地「${old}」に一番乗り!${exact ? ' (出目ぴったり)' : ''}`);
+    notice(
+      d,
+      '目的地に到着!',
+      [
+        `「${old}」に一番乗りした。${mult > 1 ? ` (最終決戦で報酬${mult}倍)` : ''}`,
+        `研究資金 +${funds.toLocaleString()}`,
+        `研究ポイント +${BALANCE.destination.rp * mult}`,
+        ...(exact ? [`出目ぴったりボーナス: 研究資金 +${BALANCE.miracle.exactArrivalFunds.toLocaleString()} 研究ポイント +${BALANCE.miracle.exactArrivalRp}`] : []),
+        `次の目的地:「${getTile(map, d.destination).name}」`,
+      ],
+      'good',
+      exact ? 'ぴったり到着!' : '一番乗り!',
+    );
+  }
+
+  // 奇跡: 3人以上が同じマスにそろった
+  if (d.players.length >= 3 && d.players.every((x) => x.position === end)) {
+    for (const x of d.players) x.rp += BALANCE.miracle.gatherRp;
+    log(d, `全員が「${getTile(map, end).name}」に集合`);
+    notice(d, '全員集合', [`${d.players.length}人全員が同じマスにそろった!`, `全員に研究ポイント +${BALANCE.miracle.gatherRp}`, '共同研究の始まり?'], 'good', '全員集合!');
   }
 
   resolveTile(d, map, getTile(map, end));
@@ -475,7 +550,16 @@ function resolveTile(d: GameState, map: GameMap, tile: Tile) {
     }
     case 'element': {
       const pool = tile.elementPool ?? ['H'];
-      const lines = [gainElement(d, p, withRng(d, (rng) => pick(rng, pool)))];
+      const sym = withRng(d, (rng) => pick(rng, pool));
+      const lines = [gainElement(d, p, sym)];
+      // 奇跡: 出目の合計 = 得た元素の原子番号 (原子番号は陽子の数)
+      const diceSum = (d.dice ?? []).reduce((a, b) => a + b, 0);
+      const el = ELEMENT_MAP[sym];
+      if (el && diceSum === el.z) {
+        for (let i = 0; i < BALANCE.miracle.atomicSyncExtra; i++) p.elements[sym] = (p.elements[sym] ?? 0) + 1;
+        lines.push(`原子番号シンクロ! 出目 ${diceSum} = ${el.nameJa}の原子番号 (陽子の数 ${el.z}個)。${sym} をもう${BALANCE.miracle.atomicSyncExtra}個入手`);
+        log(d, `${p.name} が原子番号シンクロ (${sym}, ${diceSum})`);
+      }
       // 元素分析センターの所有者ボーナス
       const ownsCenter = Object.entries(d.facilities).some(([tid, f]) => f.owner === p.id && FACILITY_MAP[getTile(map, tid).facility ?? '']?.special.kind === 'extraElement');
       if (ownsCenter) lines.push(gainElement(d, p, withRng(d, (rng) => pick(rng, pool))) + ' (元素分析センター)');
@@ -852,7 +936,7 @@ function endTurnInternal(d: GameState): GameState {
     d.phase = 'settlement';
     return d;
   }
-  d.turn += 1;
+  advanceTurn(d);
   d.phase = 'action';
   return d;
 }
@@ -860,7 +944,7 @@ function endTurnInternal(d: GameState): GameState {
 function runSettlement(d: GameState) {
   const map = getMap(d.mapId);
   const prevRanks = rankPlayers(d);
-  const rows = d.players.map((p) => {
+  const rows = d.players.map((p): SettlementRow => {
     let income = 0;
     let rp = 0;
     const produced: string[] = [];
@@ -887,6 +971,19 @@ function runSettlement(d: GameState) {
     return { player: p.id, facilityIncome: income, facilityRp: rp, produced, totalAssets: 0, score: 0, rank: 0, prevRank: prevRanks[p.id] };
   });
   const ranks = rankPlayers(d);
+  // 最下位への救済: カードを引く (手札に空きがあるときだけ。手番でない人に捨て札の選択を出さないため)
+  if (d.players.length >= 2) {
+    const last = d.players.find((x) => ranks[x.id] === d.players.length);
+    const row = last && rows.find((r) => r.player === last.id);
+    if (last && row && last.hand.length + BALANCE.catchUpCards <= BALANCE.handLimit) {
+      for (let i = 0; i < BALANCE.catchUpCards; i++) {
+        const card = withRng(d, (rng) => weightedPick(rng, CARDS));
+        last.hand.push(card.id);
+        row.catchUpCard = card.name;
+      }
+      log(d, `${last.name} は巻き返しのカード「${row.catchUpCard}」を得た`, last.id);
+    }
+  }
   for (const row of rows) {
     const p = d.players[row.player];
     row.totalAssets = totalAssets(d, p);
@@ -916,7 +1013,7 @@ export function finishSettlement(s: GameState): GameState {
   if (d.config.maxTurns > 0 && d.turn >= d.config.maxTurns) {
     return endGame(d);
   }
-  d.turn += 1;
+  advanceTurn(d);
   d.phase = 'action';
   return d;
 }

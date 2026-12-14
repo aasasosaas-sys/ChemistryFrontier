@@ -25,6 +25,8 @@ export function TitleScreen() {
 
   return (
     <div className="screen title-screen">
+      {/* キービジュアル (Codex / GPT-6.3-Astra が画像生成。文字なしで、ロゴは HTML で重ねる) */}
+      <div className="title-kv" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}assets/images/key-visual.png)` }} aria-hidden />
       <div className="title-block">
         <div className="title-kicker">高校化学 3D 戦略ボードゲーム</div>
         <h1 className="title-logo">

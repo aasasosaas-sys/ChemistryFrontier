@@ -110,6 +110,8 @@ export interface Player extends PlayerSetup {
   buffs: Buff[];
   /** 決算ごとの総資産の推移 */
   history: number[];
+  /** 達成した元素コレクションID (古いセーブには無い) */
+  collections?: string[];
 }
 
 export type Buff =
@@ -131,7 +133,7 @@ export type Pending =
   | { kind: 'shop'; offers: string[] }
   | { kind: 'event'; eventId: string }
   | { kind: 'scientist'; scientistId: string }
-  | { kind: 'notice'; title: string; lines: string[]; tone: 'good' | 'bad' | 'info' }
+  | { kind: 'notice'; title: string; lines: string[]; tone: 'good' | 'bad' | 'info'; /** 大きな祝福演出の見出し (奇跡・最終決戦など) */ big?: string }
   | { kind: 'discard' };
 
 export interface Reward {
@@ -208,6 +210,8 @@ export interface SettlementRow {
   score: number;
   rank: number;
   prevRank: number;
+  /** 最下位への救済で引いたカード名 */
+  catchUpCard?: string;
 }
 
 export interface SettlementReport {

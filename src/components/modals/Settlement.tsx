@@ -92,6 +92,20 @@ export function SettlementModal() {
             })}
           </tbody>
         </table>
+        {rows.some((r) => r.prevRank - r.rank >= 2 || r.catchUpCard) && (
+          <ul className="settle-notes">
+            {rows.filter((r) => r.prevRank - r.rank >= 2).map((r) => (
+              <li key={`up${r.player}`} className="good">
+                大躍進! {game.players[r.player].name} が {r.prevRank}位 → {r.rank}位
+              </li>
+            ))}
+            {rows.filter((r) => r.catchUpCard).map((r) => (
+              <li key={`cu${r.player}`}>
+                巻き返しのチャンス: {game.players[r.player].name} はカード「{r.catchUpCard}」を得た
+              </li>
+            ))}
+          </ul>
+        )}
         <AssetChart game={game} />
         <p className="muted small">施設の収益と研究ポイントは決算ごとに入ります。総合評価には研究成果・発見・合成・目的地・学習も含まれます。</p>
         <div className="modal__foot">

@@ -30,7 +30,7 @@ function TopBar({ game }: { game: GameState }) {
         <span className="label">ターン</span>
         <b data-testid="turn">{game.turn}</b>
         {game.config.maxTurns > 0 && <span className="muted">/ {game.config.maxTurns}</span>}
-        <span className="topbar__settle">決算まで {toSettle}</span>
+        {E.isFinale(game) ? <span className="finale-badge" data-testid="finale">最終決戦</span> : <span className="topbar__settle">決算まで {toSettle}</span>}
       </div>
       <div className="topbar__dest">
         <IconFlag size={18} />

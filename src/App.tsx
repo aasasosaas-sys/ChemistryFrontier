@@ -3,6 +3,7 @@ import { Component, useEffect, type ReactNode } from 'react';
 import { GameCanvas } from '@/scenes/GameCanvas';
 import { LabelLayer } from '@/scenes/labels';
 import { useGameAudio } from '@/hooks/useGameAudio';
+import { Celebration } from '@/components/fx/Celebration';
 import { cpuDelay, useGame } from '@/stores/gameStore';
 import { useSettings } from '@/stores/settingsStore';
 import { TitleScreen } from '@/components/screens/TitleScreen';
@@ -72,6 +73,7 @@ export function App() {
         <GameCanvas />
         <LabelLayer />
       </CanvasBoundary>
+      <Celebration />
       {screen === 'title' && <TitleScreen />}
       {screen === 'setup' && <SetupScreen />}
       {screen === 'saves' && <SavesScreen />}

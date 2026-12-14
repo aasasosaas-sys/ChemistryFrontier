@@ -74,9 +74,17 @@ button:disabled { cursor: not-allowed; }
 .section-title { font-size: 1em; margin: 18px 0 8px; color: var(--ink-soft); letter-spacing: 0.08em; }
 
 /* ---------- タイトル ---------- */
-.title-screen { display: grid; grid-template-rows: auto 1fr auto auto; justify-items: center; align-items: center; padding: 4vh 16px 3vh; pointer-events: none; }
+.title-screen { isolation: isolate; display: grid; grid-template-rows: auto 1fr auto auto; justify-items: center; align-items: center; padding: 4vh 16px 3vh; pointer-events: none; }
 .title-screen::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 46vh; background: linear-gradient(rgba(219, 232, 238, 0.85), rgba(219, 232, 238, 0)); pointer-events: none; }
 .title-screen > * { pointer-events: auto; }
+.title-screen > .title-kv { pointer-events: none; }
+.title-kv {
+  position: absolute; inset: 0; z-index: -1; background-size: cover; background-position: center 60%;
+  animation: kv-in 1.2s ease both, kv-drift 40s ease-in-out 1.2s infinite alternate;
+}
+@keyframes kv-in { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: scale(1.02); } }
+@keyframes kv-drift { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.08) translate(-1.2%, -0.8%); } }
+.reduce-motion .title-kv { animation: none; }
 .title-block { text-align: center; color: var(--navy); position: relative; grid-row: 1; }
 .title-kicker { font-size: 0.95em; letter-spacing: 0.3em; color: var(--ink-soft); margin-bottom: 10px; }
 .title-logo {
@@ -397,3 +405,57 @@ button:disabled { cursor: not-allowed; }
 
 .builder__charge { margin-top: 8px; padding: 6px 10px; border-radius: 8px; background: #f4ece0; font-size: 0.9em; font-variant-numeric: tabular-nums; }
 .builder__charge.is-ok { background: #e2f1e6; color: #2f6b45; }
+
+/* ---- 大きな祝福演出 (Celebration) ---- */
+.celebrate {
+  position: fixed; inset: 0; z-index: 60; pointer-events: none;
+  display: grid; place-items: center; align-content: center; gap: 14px;
+  background: radial-gradient(ellipse at center, rgba(20, 16, 8, 0.35) 0%, rgba(10, 8, 4, 0.72) 70%);
+  animation: celebrate-bg 1.7s ease forwards;
+}
+.celebrate__rays {
+  position: absolute; width: 140vmin; height: 140vmin; left: 50%; top: 50%;
+  margin: -70vmin 0 0 -70vmin; border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 214, 102, 0.22) 0deg 8deg, transparent 8deg 22deg);
+  mask-image: radial-gradient(circle, #000 0%, transparent 62%);
+  animation: celebrate-spin 6s linear infinite, celebrate-fade 1.7s ease forwards;
+}
+.celebrate__text {
+  position: relative;
+  font-size: clamp(56px, 11vw, 148px); font-weight: 900; letter-spacing: 0.04em; line-height: 1;
+  color: #ffd45e;
+  background: linear-gradient(180deg, #fff6c8 0%, #ffd45e 45%, #e99a1c 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 0 #9a5a0a) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 28px rgba(255, 200, 80, 0.55));
+  animation: celebrate-pop 1.7s cubic-bezier(0.2, 1.6, 0.4, 1) forwards;
+}
+.celebrate__who {
+  position: relative; padding: 6px 18px; border-radius: 999px; border: 3px solid;
+  background: rgba(255, 250, 240, 0.95); color: #2b2418; font-weight: 800; font-size: 20px;
+  animation: celebrate-fade 1.7s ease forwards;
+}
+@keyframes celebrate-pop {
+  0% { transform: scale(0.2) rotate(-6deg); opacity: 0; }
+  14% { opacity: 1; }
+  28% { transform: scale(1.08) rotate(1deg); }
+  40% { transform: scale(1) rotate(0); }
+  82% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+@keyframes celebrate-bg { 0% { opacity: 0; } 10% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes celebrate-fade { 0%, 12% { opacity: 0; } 25%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes celebrate-spin { to { transform: rotate(360deg); } }
+.reduce-motion .celebrate, .reduce-motion .celebrate * { animation-duration: 0.01s !important; animation-iteration-count: 1 !important; }
+.reduce-motion .celebrate { animation: none; }
+.reduce-motion .celebrate__text, .reduce-motion .celebrate__who { animation: none; }
+
+/* 最終決戦中の HUD バッジ */
+.finale-badge {
+  margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 800;
+  background: linear-gradient(90deg, #e2523a, #f0a63a); color: #fff; animation: finale-pulse 1.6s ease-in-out infinite;
+}
+@keyframes finale-pulse { 50% { filter: brightness(1.25); } }
+.reduce-motion .finale-badge { animation: none; }
+
+.settle-notes { margin: 8px 0 0; padding-left: 1.2em; font-weight: 700; }
+.settle-notes .good { color: #2f8a4c; }
