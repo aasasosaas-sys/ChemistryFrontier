@@ -41,7 +41,7 @@ Codex は着手時と完了時にこのファイルの「状況」を更新し�
 - **完成条件**: REQ-C001 と同じ基準。台座の上面は Y = 0.3 で平ら (探査機と建物がその上に乗る)。
 - **優先度**: P2
 - **確認方法**: ゲーム起動後のマップ表示。
-- **状況**: OPEN
+- **状況**: DONE
 
 ## REQ-C003 化学教材モデル (CHEM_001〜007)
 
@@ -66,7 +66,7 @@ Codex は着手時と完了時にこのファイルの「状況」を更新し�
 - **完成条件**: 全問・全元素について「OK / 要修正 (理由と修正案)」が REVIEW.md にある。
 - **優先度**: P1
 - **確認方法**: REVIEW.md を Claude が読んで反映し、`verification` を `codex-checked` に更新。
-- **状況**: OPEN
+- **状況**: DONE
 
 ## REQ-C005 ゲームバランス分析 (シミュレーション)
 
@@ -95,4 +95,16 @@ Codex は着手時と完了時にこのファイルの「状況」を更新し�
 - **変更可能な範囲**: 上記の新規ファイルのみ。ゲームへの組み込み (再生処理) は Claude が `src/systems/audio.ts` で行う。
 - **完成条件**: 全ファイルが生成され、manifest と一致。`assets-source/audio/README.md` に生成方法・長さ・ピーク値を記録。
 - **優先度**: P2
+- **状況**: DONE
+
+## REQ-C007 3Dモデル: 施設 BUILDING_004〜006
+
+- **目的**: まだ仮モデルの施設 (電池研究所・結晶研究所・同位体研究所) を REQ-C001 と同じ品質にそろえる。
+- **対象ファイル (新規)**: `assets-source/blender/BUILDING_00{4,5,6}.py`、`public/assets/models/buildings/BUILDING_00{4,5,6}.glb`、`assets-source/previews/BUILDING_00{4,5,6}.png`
+- **必要な仕様**: ASSET_SPEC.md と REQ-C001 で作った BUILDING_001〜003 のスタイル (統一感)。LV1〜LV5 の累積ノード、PlayerColor マテリアル、+Z 正面、原点接地。
+  デザインの手がかり: 電池研究所 = 電極と電池セル・銅線・充電ランプ / 結晶研究所 = 透明な結晶の温室・六方晶の柱 / 同位体研究所 = 原子核を模した球の集まりと測定装置 (放射線マークは使わない)。
+  既存の仮モデル src/models/placeholders/Buildings.tsx の BatteryLab / CrystalLab / IsotopeLab も参考に。
+- **変更可能な範囲**: 新規ファイルと models.json の該当 status のみ。
+- **完成条件**: REQ-C001 と同じ (Validator エラーなし、三角形数上限内、プレビュー PNG)。
+- **優先度**: P1
 - **状況**: DONE
