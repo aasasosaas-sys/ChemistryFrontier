@@ -21,7 +21,7 @@
 | mole | 物質量 | 4 |
 | reaction | 化学反応式と量的関係 | 1 |
 
-(合計36問。数え方は `src/data/questions/chem_basic_w1.json` の unit 集計)
+(合計37問。数え方は `src/data/questions/chem_basic_w1.json` の unit 集計)
 
 ## 3. 3D教材の幾何 (ASSET_SPEC と同一)
 | 物質 | 値 | 出典の種類 |
@@ -40,9 +40,9 @@
 |---|---|---|---|
 | 元素データ (elements.ts) | 18 | claude-checked | 電子殻の合計 = 原子番号、K/L殻の収容数、価電子数 = 最外殻電子数、イオン移動の歩数 = 価数 をテストで自動検証 |
 | 化合物 (compounds.ts) | 15 | claude-checked | 化学式 = 組成、反応式の原子数保存、イオン結晶の電荷合計 0 をテストで自動検証 |
-| 問題 (chem_basic_w1.json) | 36 | claude-checked | 形式 (誤答理由が全選択肢にある等) はテストで検証。内容は Codex の独立レビュー待ち (REQ-C004) |
+| 問題 (chem_basic_w1.json) | 37 | codex-reviewed | Codex の独立レビュー (REQ-C004, .ai/codex/REVIEW.md) の修正を反映済み |
 | 科学者の史実 (scientists.ts) | 7人 | claude-checked | Codex のレビュー待ち |
-| カードの science 欄 | 5件 | claude-checked | Codex のレビュー待ち |
+| カードの science 欄 | 4件 | codex-reviewed | REQ-C004 の修正を反映済み |
 
 ## 5. 注意している点 (誤解を生まないための記述)
 - 原子構造モデル (CHEM_001 とマップ中央のモニュメント) は **模式図** であり、原子核の実際の大きさ (原子の約1/10万) や電子の確率的分布を表していない。

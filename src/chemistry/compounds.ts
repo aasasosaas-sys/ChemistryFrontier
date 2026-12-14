@@ -19,13 +19,13 @@ export const COMPOUNDS: CompoundData[] = [
   {
     id: 'NH3', formula: 'NH3', nameJa: 'アンモニア', composition: { N: 1, H: 3 }, bonding: 'covalent-molecule',
     formationEquation: { reactants: [[1, 'N2'], [3, 'H2']], products: [[2, 'NH3']] },
-    equationNote: '工業的にはハーバー・ボッシュ法 (鉄系触媒, 高温高圧) で合成する可逆反応。',
+    equationNote: '画面の矢印はアンモニアが生成する向きを表す。反応は可逆で、平衡を示す式は N₂ + 3H₂ ⇌ 2NH₃。工業的には高温・高圧で鉄系触媒を用いるハーバー・ボッシュ法で合成する。',
     description: '三角錐形の極性分子 (H-N-H 約106.7°)。非共有電子対を1組もつ。', difficulty: 1, verification: 'claude-checked',
   },
   {
     id: 'CH4', formula: 'CH4', nameJa: 'メタン', composition: { C: 1, H: 4 }, bonding: 'covalent-molecule',
     formationEquation: { reactants: [[1, 'C'], [2, 'H2']], products: [[1, 'CH4']] },
-    equationNote: '単体からの直接合成は教科書ではほぼ扱わない。教科書で重要なのは燃焼 CH4 + 2O2 → CO2 + 2H2O。',
+    equationNote: 'C (黒鉛) + 2H₂ → CH₄ は単体からメタン1 molが生成するときの熱化学上の関係を表す式で、一般的な製法を示すものではない。完全燃焼の反応式は CH₄ + 2O₂ → CO₂ + 2H₂O。',
     description: '正四面体形 (H-C-H 約109.5°)。無極性分子。天然ガスの主成分。', difficulty: 1, verification: 'claude-checked',
   },
   {
@@ -67,7 +67,7 @@ export const COMPOUNDS: CompoundData[] = [
     id: 'Fe2O3', formula: 'Fe2O3', nameJa: '酸化鉄(III)', composition: { Fe: 2, O: 3 },
     ions: [{ symbol: 'Fe', charge: 3 }, { symbol: 'O', charge: -2 }], bonding: 'ionic',
     formationEquation: { reactants: [[4, 'Fe'], [3, 'O2']], products: [[2, 'Fe2O3']] },
-    equationNote: '赤さびの主成分。実際のさびは水和物などを含む複雑な物質で、この式は単純化したもの。',
+    equationNote: 'この式は酸化鉄(III) Fe₂O₃ の生成を表す。湿った空気中でできる赤さびには鉄(III)のオキシ水酸化物や水和酸化物などが含まれ、組成は一定ではない。',
     description: '赤褐色。Fe3+ と O2- が 2:3。鉄鉱石 (赤鉄鉱) の主成分。', difficulty: 3, verification: 'claude-checked',
   },
   {

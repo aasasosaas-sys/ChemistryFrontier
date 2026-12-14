@@ -48,12 +48,12 @@ export const CARDS: CardData[] = [
   {
     id: 'law-avogadro', name: 'アボガドロの法則', category: 'law', effect: { kind: 'gainRp', amount: 60 }, replacesRoll: false,
     price: 1200, weight: 7, text: '研究ポイント+60。',
-    science: '同温・同圧・同体積の気体には同数の分子が含まれる (1811年)。',
+    science: '同温・同圧で等しい体積の理想気体には、同数の粒子が含まれる。実在気体でも理想気体に近い条件ではこの関係が近似的に成り立つ。アボガドロは1811年にこの考えを仮説として提唱した。',
   },
   {
     id: 'law-periodic', name: '周期律の発見', category: 'law', effect: { kind: 'gainElements', count: 2, pool: 'area' }, replacesRoll: false,
     price: 1500, weight: 6, text: '現在のエリアに出現する元素を2つ得る。',
-    science: '元素を原子量の順に並べると性質が周期的に変わる (メンデレーエフ, 1869年)。',
+    science: 'メンデレーエフは1869年、原子量を手掛かりに、性質の似た元素をまとめた周期表を発表した。現代の周期表は原子番号順で、元素の性質は周期的に変化する。',
   },
   {
     id: 'defense-passivation', name: '不動態の盾', category: 'defense', effect: { kind: 'shield' }, replacesRoll: false,

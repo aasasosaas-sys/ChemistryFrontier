@@ -37,7 +37,7 @@ export const EVENTS: GameEventData[] = [
     resolution: { kind: 'hazard', loseFunds: 1000, preventedBy: 'He', preventText: 'ヘリウム (He) を1つ消費して防いだ。' }, weight: 5, tone: 'bad',
   },
   {
-    id: 'ev-metal-market', name: '金属価格の高騰', text: '金属資源の価格が急上昇。手持ちの金属元素を高値で一部売却した (元素は手元に残る)。',
+    id: 'ev-metal-market', name: '金属価格の高騰', text: '金属資源の価格が急上昇。保有している対象の金属資源に応じて、研究島から臨時の助成金を受け取った。',
     resolution: { kind: 'market', symbols: ['Fe', 'Cu', 'Al', 'Au'], fundsPerUnit: 500 }, weight: 5, tone: 'info',
   },
   {
@@ -49,7 +49,7 @@ export const EVENTS: GameEventData[] = [
     resolution: { kind: 'everyone', selfRp: 40, othersRp: 10 }, weight: 5, tone: 'good',
   },
   {
-    id: 'ev-storm', name: '異常気象', text: '電子雲の嵐で探査機が損傷。不動態の盾 (シールド) があれば防げる。',
+    id: 'ev-storm', name: '異常気象', text: '研究島に架空の「電子雲の嵐」が発生し、探査機が損傷。不動態の盾があればゲーム内で被害を防げる。',
     resolution: { kind: 'hazard', loseFunds: 800, preventedBy: 'shield', preventText: 'シールドで嵐を防いだ。' }, weight: 4, tone: 'bad',
   },
 ];

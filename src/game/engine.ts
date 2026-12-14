@@ -674,7 +674,7 @@ export function synthesize(s: GameState, compoundId: string, counts: Record<stri
       return { state: s, result: { ok: false, reason: 'not-simplest', message: '電荷は釣り合っている。ただしイオン結晶の組成式は、最も簡単な整数比で書く。' } };
     }
     if (multiple) {
-      return { state: s, result: { ok: false, reason: 'wrong-ratio', message: '比は同じだが、分子式は「分子1個に含まれる原子の数」を表す。原子の数が違うと別の物質になる。' } };
+      return { state: s, result: { ok: false, reason: 'wrong-ratio', message: '分子式は分子1個に含まれる原子の種類と数を表す。例えば水分子2個は 2H₂O と書く。分子1個の式になるように原子数を見直そう。' } };
     }
     return { state: s, result: { ok: false, reason: 'wrong-ratio', message: `元素は正しいが、原子数の比が違う。` } };
   }

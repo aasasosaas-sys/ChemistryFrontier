@@ -33,7 +33,7 @@ export const SCIENTISTS: ScientistData[] = [
   {
     id: 'dalton', nameJa: 'ドルトン', nameEn: 'John Dalton', lifespan: '1766–1844', nationality: 'イギリス', field: '原子説',
     facts: ['1803年ごろ原子説を提唱した。', '倍数比例の法則を発見した。'],
-    gameLine: 'すべての物質は、それ以上分けられない粒子からできているのだよ。',
+    gameLine: '私の原子説では、化学反応で原子の組み合わせが変わる。原子がどんな整数比で結びつくか考えてみよう。',
     support: { kind: 'rp', amount: 50 }, supportText: '研究ポイント+50', verification: 'claude-checked',
   },
   {
@@ -62,7 +62,7 @@ export const SCIENTISTS: ScientistData[] = [
   },
   {
     id: 'lavoisier', nameJa: 'ラボアジェ', nameEn: 'Antoine Lavoisier', lifespan: '1743–1794', nationality: 'フランス', field: '質量保存の法則',
-    facts: ['1774年ごろ、化学反応の前後で物質の質量の総和が変わらないこと (質量保存の法則) を示した。', '燃焼を酸素との結合として説明した。'],
+    facts: ['化学反応の前後を定量的に調べ、質量保存の考えを1789年刊行の『化学原論』で述べた。', '燃焼を酸素との結合として説明した。'],
     gameLine: '何も失われず、何も創られない。正確に量ることから化学は始まる。',
     support: { kind: 'rp', amount: 50 }, supportText: '研究ポイント+50', verification: 'claude-checked',
   },

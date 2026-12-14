@@ -140,6 +140,8 @@ export function SynthModal({ game }: { game: GameState }) {
     ? c.ions.reduce((a, i) => a + i.charge * (counts[i.symbol] ?? 0), 0)
     : null;
   const used = Object.keys(counts).filter((k) => counts[k] > 0);
+  // 化合物に含まれない元素を選んでいると、電荷の合計は意味を持たない (0 でも成功色にしない)
+  const foreign = c.ions ? used.filter((k) => !c.ions!.some((i) => i.symbol === k)) : [];
   const tryIt = () => {
     const { state, result } = E.synthesize(game, c.id, counts);
     if (result.ok) {
@@ -149,7 +151,7 @@ export function SynthModal({ game }: { game: GameState }) {
     }
     let msg = result.message;
     if (result.reason === 'wrong-ratio' && c.ions) msg += ' ヒント: 正と負の電荷の合計が 0 になる比を考えよう (「イオンの価数を見る」で確認できる)。';
-    if (result.reason === 'wrong-ratio' && !c.ions) msg += ' ヒント: 分子の形 (価標の数) を思い出そう。H は1本、O は2本、N は3本、C は4本。';
+    if (result.reason === 'wrong-ratio' && !c.ions) msg += ' ヒント: 組み立てているのは分子1個です。化合物の分子式と照らし合わせ、元素記号の右下の数字を原子数として数えよう。数字が省略されていれば1個です。';
     if (result.reason === 'wrong-elements') msg += ' ヒント: 物質名に含まれる元素名に注目しよう (例: 「酸化〜」なら酸素、「塩化〜」なら塩素)。';
     setStage({ ...stage, message: msg, tries: stage.tries + 1 });
   };
@@ -193,7 +195,10 @@ export function SynthModal({ game }: { game: GameState }) {
             );
           })}
         </div>
-        {showCharge && liveCharge !== null && used.length > 0 && (
+        {showCharge && liveCharge !== null && used.length > 0 && foreign.length > 0 && (
+          <div className="builder__charge">この化合物に含まれない元素が選ばれています。対象の構成イオンだけを選ぶと、電荷の合計を確認できます。</div>
+        )}
+        {showCharge && liveCharge !== null && used.length > 0 && foreign.length === 0 && (
           <div className={`builder__charge${liveCharge === 0 ? ' is-ok' : ''}`}>
             電荷の合計: {c.ions!.map((i) => `${counts[i.symbol] ?? 0}×(${i.charge > 0 ? '+' : '−'}${Math.abs(i.charge)})`).join(' + ')} = {liveCharge > 0 ? '+' : ''}
             {liveCharge}

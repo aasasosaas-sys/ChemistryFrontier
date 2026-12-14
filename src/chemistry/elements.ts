@@ -75,7 +75,7 @@ export const ELEMENTS: ElementData[] = [
   {
     z: 12, symbol: 'Mg', nameJa: 'マグネシウム', nameEn: 'Magnesium', group: 2, period: 3, atomicWeight: 24.305,
     shells: [2, 8, 2], valenceElectrons: 2, category: 'alkaline-earth-metal', oxidationStates: [2], ions: ['Mg2+'],
-    stateAtRT: 'solid', properties: '空気中で強い光を出して燃え MgO になる。炎色反応を示さない。',
+    stateAtRT: 'solid', properties: '空気中で強い白色光を出して燃え、主に酸化マグネシウム MgO ができる。炎色反応では特徴的な色を示さない。',
     uses: '軽量合金、花火', relatedCompounds: ['MgO', 'MgCl2'],
     ability: { kind: 'ionMove', steps: 2 }, abilityName: 'イオン推進 (Mg2+)', abilityText: '価数2のぶん、次の移動を+2マス。',
     rarity: 'common', flavor: '2価の陽イオン。推進力も2倍。', references: REF, verification: 'claude-checked',
@@ -101,7 +101,7 @@ export const ELEMENTS: ElementData[] = [
     shells: [2, 8, 7], valenceElectrons: 7, category: 'halogen', oxidationStates: [-1, 1, 5, 7], ions: ['Cl-'],
     stateAtRT: 'gas', properties: '黄緑色・刺激臭の有毒な気体。電子1個を受け取り Cl- になりやすい。酸化力が強い。',
     uses: '水道水の殺菌、塩化ビニルの原料', relatedCompounds: ['NaCl', 'HCl', 'MgCl2', 'KCl', 'CaCl2'],
-    ability: { kind: 'sabotage', stealElement: true }, abilityName: '酸化アタック', abilityText: '相手1人の元素を1つ奪う (シールドで防がれる)。',
+    ability: { kind: 'sabotage', stealElement: true }, abilityName: '酸化アタック', abilityText: '相手が2個以上持っている種類の元素を1個奪う。対象がなければ使えず、シールドで防がれる。',
     rarity: 'common', flavor: '強い酸化力で相手の資源を奪う。', references: REF, verification: 'claude-checked',
   },
   {
@@ -131,7 +131,7 @@ export const ELEMENTS: ElementData[] = [
   {
     z: 29, symbol: 'Cu', nameJa: '銅', nameEn: 'Copper', group: 11, period: 4, atomicWeight: 63.546,
     shells: [2, 8, 18, 1], valenceElectrons: null, category: 'transition-metal', oxidationStates: [1, 2], ions: ['Cu+', 'Cu2+'],
-    stateAtRT: 'solid', properties: '赤色の金属。電気・熱をよく導く (銀に次ぐ)。炎色反応は青緑。',
+    stateAtRT: 'solid', properties: '赤みを帯びた金属。電気や熱をよく導く。炎色反応は青緑色。',
     uses: '電線、10円硬貨 (青銅)', relatedCompounds: ['CuO'],
     ability: { kind: 'rp', amount: 50 }, abilityName: '電気伝導研究', abilityText: '電力関連の研究が進み、研究ポイント+50。(価数によらず一定)',
     rarity: 'uncommon', flavor: '電気を運ぶ導線の主役。', references: REF, verification: 'claude-checked',
@@ -142,15 +142,15 @@ export const ELEMENTS: ElementData[] = [
     stateAtRT: 'solid', properties: '貴金属。化学的に安定で、多くの反応の触媒になる。王水に溶ける。',
     uses: '自動車の排ガス浄化触媒、電極', relatedCompounds: [],
     ability: { kind: 'catalyst' }, abilityName: '白金触媒', abilityText: '次の化合物合成の報酬が2倍になる。',
-    rarity: 'rare', flavor: '自分は変わらず、反応だけを速める。', references: REF, verification: 'claude-checked',
+    rarity: 'rare', flavor: '反応の途中で働き、全体としては消費されずに反応を速める。', references: REF, verification: 'claude-checked',
   },
   {
     z: 79, symbol: 'Au', nameJa: '金', nameEn: 'Gold', group: 11, period: 6, atomicWeight: 196.97,
     shells: [2, 8, 18, 32, 18, 1], valenceElectrons: null, category: 'transition-metal', oxidationStates: [1, 3], ions: [],
-    stateAtRT: 'solid', properties: '貴金属。展性・延性が最大。イオン化傾向が非常に小さく、王水以外の酸には溶けにくい。',
+    stateAtRT: 'solid', properties: '貴金属。展性・延性が非常に大きく、イオン化傾向は小さい。塩酸や硝酸には単独では溶けにくいが、王水には溶ける。',
     uses: '装飾品、電子部品の接点', relatedCompounds: [],
     ability: { kind: 'funds', amount: 2500 }, abilityName: '資産売却', abilityText: '金を売却して研究資金+2500。持っているだけでも総合評価に加算。',
-    rarity: 'rare', flavor: '資産価値は抜群。でも合成には使えない。', references: REF, verification: 'claude-checked',
+    rarity: 'rare', flavor: '資産価値は抜群。このワールドでは合成レシピに使わない。', references: REF, verification: 'claude-checked',
   },
 ];
 
