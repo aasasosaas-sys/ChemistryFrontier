@@ -27,7 +27,7 @@ Codex は着手時と完了時にこのファイルの「状況」を更新し�
   - `./cf.sh run dev` で起動し、マップ上で向き (+Z が正面)・スケール・接地 (原点) が正しい。
   - プレビュー PNG がある。
 - **優先度**: P1 (高)
-- **確認方法**: ゲームを起動 → 「ゲーム開始」→ 施設を購入して LV を上げる (または `?debug=1` を URL に付けると全施設を Lv.1〜5 で表示する、実装予定 REQ-X は Claude 側)。
+- **確認方法**: `./cf.sh run dev` を起動した状態で `PATH=tools/node:$PATH node tools/dev/screens.mjs` を実行すると、施設を Lv.2〜5 で建てた盤面などのスクリーンショットが `docs/screenshots/` に保存される (game-main.png / closeup.png)。手動ならゲーム開始 → 施設マスで建設 → 再訪で強化。
 - **状況**: OPEN
 
 ## REQ-C002 3Dモデル第2弾: マス台座

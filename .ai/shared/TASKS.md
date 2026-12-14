@@ -11,9 +11,9 @@
 | T-003 | 化学データ v0.1 | Claude | P0 | 元素18・化合物15・問題36 | src/chemistry/**, src/data/questions/** | - | データ検証テスト成功 | DONE | 2026-12-14 |
 | T-004 | CPU (6性格) | Claude | P0 | 行動・経路・施設・合成・クイズの判断 | src/ai/** | T-002 | CPU 4人対戦が完走 | DONE | 2026-12-14 |
 | T-005 | セーブ/ロード・学習記録 | Claude | P0 | IndexedDB, 複数スロット, バックアップ, 移行 | src/systems/** | T-002 | テスト成功 | DONE | 2026-12-14 |
-| T-006 | 3Dマップ・カメラ・仮モデル | Claude | P0 | R3F シーン、島、マス、経路、施設、探査機、サイコロ | src/scenes/**, src/models/** | T-002 | ブラウザで表示 | IN_PROGRESS | 2026-12-14 |
-| T-007 | UI (タイトル〜結果) | Claude | P0 | 全画面とモーダル | src/components/** | T-002 | 一通り遊べる | IN_PROGRESS | 2026-12-14 |
-| T-008 | E2E テスト | Claude | P1 | Playwright (Chrome) で起動〜1ターン | tests/e2e/** | T-006,T-007 | 成功 | TODO | 2026-12-14 |
+| T-006 | 3Dマップ・カメラ・仮モデル | Claude | P0 | R3F シーン、島、マス、経路、施設、探査機、サイコロ | src/scenes/**, src/models/** | T-002 | ブラウザで表示 | DONE | 2026-12-14 |
+| T-007 | UI (タイトル〜結果) | Claude | P0 | 全画面とモーダル | src/components/** | T-002 | 一通り遊べる | DONE | 2026-12-14 |
+| T-008 | E2E テスト | Claude | P1 | Playwright (Chrome): 1ターン・カード・セーブ復元・完走と再プレイ (デスクトップ/モバイル) | tests/e2e/** | T-006,T-007 | 成功 | DONE | 2026-12-14 |
 | T-010 | 3Dモデル第1弾 (REQ-C001) | Codex | P1 | BUILDING_001〜003, VEHICLE_001, PROP_001 | public/assets/models/**, assets-source/** | - | ASSET_SPEC の完成条件 | TODO | 2026-12-14 |
 | T-011 | 3Dモデル第2弾 マス台座 (REQ-C002) | Codex | P2 | TILE_001〜003 | 同上 | - | 同上 | TODO | 2026-12-14 |
 | T-012 | 化学教材モデル (REQ-C003) | Codex | P2 | CHEM_001〜007 | 同上 | - | 幾何の自己検証つき | TODO | 2026-12-14 |
